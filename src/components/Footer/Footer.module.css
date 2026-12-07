@@ -94,8 +94,8 @@
 
 @media (max-width: 767.98px) {
   .footerWrapper {
-    grid-template-columns: 1fr; /* από 3 στήλες σε 1 */
-    justify-items: center; /* κεντράρει όλα τα παιδιά */
+    grid-template-columns: 1fr;
+    justify-items: center;
     gap: 2rem;
     padding: 3rem 1.5rem;
   }
@@ -103,7 +103,7 @@
   .logoWrapper,
   .footerTextWrapper,
   .footerInsta {
-    justify-self: center; /* ακυρώνει τα start/center/end του desktop grid */
+    justify-self: center;
   }
 
   .footerText {

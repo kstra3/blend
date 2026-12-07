@@ -20,7 +20,7 @@
   padding: 0;
   font-size: 5rem;
   margin: 1.8rem;
-  position: relative; /* σημείο αναφοράς — ΤΟ ΙΔΙΟ το h1, κανένα extra div */
+  position: relative;
   display: inline-block;
 }
 

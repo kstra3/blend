@@ -1,8 +1,8 @@
 .gallerySection {
   display: flex;
   justify-content: center;
-  max-width: 1900px; /* «λίγο πιο μικρές» */
-  margin: 5px auto; /* auto = κεντράρισμα */
+  max-width: 1900px;
+  margin: 5px auto;
   padding: 0 2rem;
   position: relative;
 }
@@ -10,7 +10,7 @@
 .carouselWrapper {
   position: relative;
   width: 100%;
-  padding: 0 76px; /* χώρος αριστερά/δεξιά για τα κουμπιά */
+  padding: 0 76px;
 }
 
 .carousel {
@@ -45,7 +45,7 @@
   flex: 1;
   min-width: 0;
   width: 100%;
-  aspect-ratio: 5/7; /* το ύψος προκύπτει από το πλάτος */
+  aspect-ratio: 5/7;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
@@ -87,8 +87,6 @@
   transform: translateY(-2px);
 }
 
-/* top αντί για bottom, ώστε να γίνεται transition το ίδιο property όταν
-   ανταλλάσσουν θέση τα δύο icons (137px = ύψος coffeeIcon στα 120px πλάτος) */
 .coffeeIcon {
   top: calc(100% - 2% - 105px);
   right: 31%;
@@ -101,14 +99,12 @@
   transform: translateX(-60px);
 }
 
-/* swapped: κάθε icon πάει στο ΥΨΟΣ (top) του άλλου, κρατώντας το δικό του
-   οριζόντιο positioning — όχι στην ακριβή θέση του άλλου */
 .coffeeIcon.swapped {
   top: -2%;
 }
 
 .cupIcon.swapped {
-  top: calc(100% - 3% - 55px); /* 97px = ύψος cupIcon στα 120px πλάτος */
+  top: calc(100% - 3% - 55px);
 }
 
 .icon {
@@ -150,7 +146,6 @@
     display: none;
   }
 
-  /* στα κινητά δεν υπάρχει καθόλου η carousel/κουμπιά — μόνο το grid παρακάτω */
   .carouselWrapper {
     display: none;
   }

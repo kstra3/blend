@@ -17,11 +17,11 @@
 
 .overlay {
   position: absolute;
-  inset: 0; /* καλύπτει όλο το section */
+  inset: 0;
 }
 
 .bannerText {
-  position: relative; /* κρίσιμο — εξηγώ πιο κάτω */
+  position: relative;
   z-index: 1;
   font-family: "Network";
   font-size: 5rem;

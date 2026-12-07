@@ -13,8 +13,8 @@
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover; /* γεμίζει χωρίς παραμόρφωση */
-  object-position: center; /* ποιο σημείο κρατάει όταν κόβει */
+  object-fit: cover;
+  object-position: center;
 }
 
 @media (max-width: 767.98px) {

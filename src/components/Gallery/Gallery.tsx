@@ -43,7 +43,7 @@ function getPage(page: number) {
 
 type Phase = "idle" | "next" | "prev";
 const TRACK_POSITION: Record<Phase, number> = { prev: 0, idle: 1, next: 2 };
-const TRANSITION_MS = 600; // πρέπει να ταιριάζει με το transition: transform 0.6s στο .track
+const TRANSITION_MS = 600;
 
 function GalleryCarousel() {
   const [page, setPage] = useState(0);
@@ -51,8 +51,6 @@ function GalleryCarousel() {
   const [noTransition, setNoTransition] = useState(false);
   const [iconsSwapped, setIconsSwapped] = useState(false);
   const advanceTimeout = useRef<number | null>(null);
-  // gates clicks; stays locked slightly longer than `phase` does, so a click
-  // can never land in the no-transition snap-back window (see advance())
   const locked = useRef(false);
 
   useEffect(() => {
@@ -72,12 +70,7 @@ function GalleryCarousel() {
     setPhase(direction);
     setIconsSwapped((s) => !s);
 
-    // driven by a timer (not onTransitionEnd) so a click landing in the
-    // brief no-transition snap-back window can't leave anything stuck
     advanceTimeout.current = window.setTimeout(() => {
-      // `page` and `phase` must land in the SAME batch: `pages` is derived
-      // from `page` and the visible slide from `phase`, so if they update on
-      // separate renders the wrong slide flashes for a frame or two.
       setPage((p) =>
         direction === "next" ? (p + 1) % PAGE_COUNT : (p - 1 + PAGE_COUNT) % PAGE_COUNT,
       );
@@ -87,7 +80,7 @@ function GalleryCarousel() {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           setNoTransition(false);
-          locked.current = false; // only unblock clicks once transitions are genuinely back on
+          locked.current = false;
         });
       });
     }, TRANSITION_MS);

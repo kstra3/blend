@@ -1,9 +1,9 @@
 .navbar {
-  position: absolute; /* βγαίνει από τη ροή → δεν σπρώχνει το hero */
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 10; /* μπροστά από την εικόνα */
+  z-index: 10;
   background: transparent;
   padding: 1.6rem 3.2rem;
 }
@@ -33,18 +33,17 @@
   display: block;
 }
 
-/* --- links (desktop) --- */
 .navList {
-  flex-direction: row; /* το Bootstrap .navbar-nav είναι column by default */
+  flex-direction: row;
   align-items: center;
   gap: 2.5rem;
 }
 
 .navLink {
-  color: var(--color-green, #2f5d4f); /* βάλε τη δική σου μεταβλητή */
+  color: var(--color-green, #2f5d4f);
   font-weight: 600;
   font-size: 1.35rem;
-  padding: 0 !important; /* το Bootstrap βάζει δικό του padding στο .nav-link */
+  padding: 0 !important;
   transition: opacity 0.2s ease;
 }
 
@@ -54,14 +53,13 @@
   opacity: 0.6;
 }
 
-/* --- burger --- */
 .toggler {
   border: 0;
   padding: 0.4rem;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  box-shadow: none !important; /* το Bootstrap βάζει focus ring */
+  box-shadow: none !important;
 }
 
 .bar {
@@ -72,7 +70,6 @@
   background: var(--color-green, #2f5d4f);
 }
 
-/* --- mobile / tablet --- */
 @media (max-width: 991.98px) {
   .navbar {
     padding: 1rem 1.2rem;
@@ -86,16 +83,12 @@
   }
 
   .mobileMenu {
-    position: absolute; /* κρέμεται κάτω από το navbar */
+    position: absolute;
     top: 100%;
     left: 1.2rem;
     right: 1.2rem;
   }
 
-  /* Η οπτική εμφάνιση (padding/background/shadow) ζει εδώ, όχι στο
-     .mobileMenu — το Bootstrap animation κάνει transition το height του
-     .mobileMenu από 0, και padding πάνω σε border-box element δεν αφήνει
-     το ύψος να πάει κάτω από το padding, οπότε το animation "κολλάει". */
   .mobileMenuInner {
     background: rgba(255, 255, 255, 0.96);
     border-radius: 12px;
