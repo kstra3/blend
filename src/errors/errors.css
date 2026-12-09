@@ -1,8 +1,8 @@
 @import "../shared/scene.css";
 
-@font-face { font-family: "Gothic"; src: url("../assets/fonts/GOTHIC.TTF") format("truetype"); font-display: swap; }
-@font-face { font-family: "GothicItalic"; src: url("../assets/fonts/GOTHICI.TTF") format("truetype"); font-display: swap; }
-@font-face { font-family: "Network"; src: url("../assets/fonts/NETWORKFREEVERSION.TTF") format("truetype"); font-display: swap; }
+@font-face { font-family: "Gothic"; src: url("../assets/fonts/Gothic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "GothicItalic"; src: url("../assets/fonts/GothicItalic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Network"; src: url("../assets/fonts/Network.woff2") format("woff2"); font-display: swap; }
 
 :root { --fistiki: #bdcabc; --prasino: #3e594f; --bg: #efeded; --glow: #a8dcc4; }
 

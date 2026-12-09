@@ -1,0 +1,6 @@
+# Blend Street Espresso
+# Search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://blendstreetespresso.gr/sitemap.xml

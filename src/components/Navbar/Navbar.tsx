@@ -18,7 +18,6 @@ function Navbar() {
       <div className={styles.navContainer}>
         <div className={styles.brandGroup}>
           {" "}
-          <a href="#home" className={styles.iconLink}></a>
           <a href="#home" className={styles.brandLink}>
             <picture>
               <source media="(max-width: 767.98px)" srcSet={blendLogoMobile} />

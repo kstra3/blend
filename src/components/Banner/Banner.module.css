@@ -4,7 +4,7 @@
   width: 100%;
   min-height: 100vh;
 
-  background-image: url("../../assets/images/visitus-image.jpg");
+  background-image: url("../../assets/images/visitus-1920.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -44,6 +44,7 @@
 @media (max-width: 767.98px) {
   .banner {
     min-height: 55vh;
+    background-image: url("../../assets/images/visitus-960.webp");
   }
 
   .bannerText {

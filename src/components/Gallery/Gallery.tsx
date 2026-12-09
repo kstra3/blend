@@ -1,36 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./Gallery.module.css";
-import coffeeIcon from "../../assets/icons/coffee-icon.png";
-import cupIcon from "../../assets/icons/koupa-icon.png";
+import coffeeIcon from "../../assets/icons/coffee-icon.webp";
+import cupIcon from "../../assets/icons/koupa-icon.webp";
 import Reveal from "../Reveal/Reveal";
 import { useInView } from "../../hooks/useInView";
 
-import chairs from "../../assets/gallery-images/blend-chair-image-01.jpg";
-import coffeemaking1 from "../../assets/gallery-images/blend-coffeemaking-image-01.jpg";
-import coffeemaking2 from "../../assets/gallery-images/blend-coffeemaking-image-02.jpg";
-import coffeemaking3 from "../../assets/gallery-images/blend-coffeemaking-image-03.jpg";
-import couch1 from "../../assets/gallery-images/blend-couch-image-01.jpg";
-import couch2 from "../../assets/gallery-images/blend-couch-image-02.jpg";
-import cupsClose from "../../assets/gallery-images/blend-cups-image-01.jpg";
-import front from "../../assets/gallery-images/blend-front-image.jpg";
-import table from "../../assets/gallery-images/blend-table-image.jpg";
-import seating from "../../assets/gallery-images/magazi-mesa.jpg";
-import counter from "../../assets/gallery-images/pagkoi.jpg";
-import cups from "../../assets/gallery-images/potiria.jpg";
+import chairs from "../../assets/gallery-images/blend-chair-image-01.webp";
+import coffeemaking1 from "../../assets/gallery-images/blend-coffeemaking-image-01.webp";
+import coffeemaking2 from "../../assets/gallery-images/blend-coffeemaking-image-02.webp";
+import coffeemaking3 from "../../assets/gallery-images/blend-coffeemaking-image-03.webp";
+import couch1 from "../../assets/gallery-images/blend-couch-image-01.webp";
+import couch2 from "../../assets/gallery-images/blend-couch-image-02.webp";
+import cupsClose from "../../assets/gallery-images/blend-cups-image-01.webp";
+import front from "../../assets/gallery-images/blend-front-image.webp";
+import table from "../../assets/gallery-images/blend-table-image.webp";
+import seating from "../../assets/gallery-images/magazi-mesa.webp";
+import counter from "../../assets/gallery-images/pagkoi.webp";
+import cups from "../../assets/gallery-images/potiria.webp";
 
 const images = [
-  { src: seating, alt: "Blend interior seating" },
-  { src: cups, alt: "Blend coffee cups" },
-  { src: counter, alt: "Blend coffee counter" },
-  { src: chairs, alt: "Blend chairs" },
-  { src: coffeemaking1, alt: "Making coffee at Blend" },
-  { src: coffeemaking2, alt: "Making coffee at Blend" },
-  { src: coffeemaking3, alt: "Making coffee at Blend" },
-  { src: couch1, alt: "Blend couch seating" },
-  { src: couch2, alt: "Blend couch seating" },
-  { src: cupsClose, alt: "Blend coffee cups close-up" },
-  { src: front, alt: "Blend storefront" },
-  { src: table, alt: "Blend table" },
+  { src: seating, alt: "Το εσωτερικό του Blend Street Espresso στη Λαμία με τραπέζια" },
+  { src: cups, alt: "Ποτήρια καφέ Blend με το λογότυπο" },
+  { src: counter, alt: "Ο πάγκος του Blend όπου ετοιμάζεται ο καφές" },
+  { src: chairs, alt: "Καρέκλες στον χώρο του Blend" },
+  { src: coffeemaking1, alt: "Barista ετοιμάζει espresso στο Blend" },
+  { src: coffeemaking2, alt: "Παρασκευή καφέ στη μηχανή espresso του Blend" },
+  { src: coffeemaking3, alt: "Σερβίρισμα καφέ στο Blend Street Espresso" },
+  { src: couch1, alt: "Καναπές για καθιστικό στο Blend" },
+  { src: couch2, alt: "Γωνιά με καναπέ και φυτά στο Blend" },
+  { src: cupsClose, alt: "Κοντινό σε ποτήρια καφέ Blend" },
+  { src: front, alt: "Η πρόσοψη του Blend Street Espresso στην Ταϋγέτου 6, Λαμία" },
+  { src: table, alt: "Τραπέζι με καφέ στο Blend" },
 ];
 
 const PAGE_SIZE = 3;
@@ -98,12 +98,14 @@ function GalleryCarousel() {
         <img
           ref={iconRef}
           src={coffeeIcon}
-          alt="Coffee icon"
+          alt=""
+          aria-hidden="true"
           className={`${styles.icon} ${styles.coffeeIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <img
           src={cupIcon}
-          alt="Cup icon"
+          alt=""
+          aria-hidden="true"
           className={`${styles.icon} ${styles.cupIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <div className={styles.carouselViewport}>
@@ -119,6 +121,9 @@ function GalleryCarousel() {
                     src={img.src}
                     alt={img.alt}
                     className={styles.galleryImage}
+                    width={900}
+                    height={1200}
+                    decoding="async"
                   />
                 ))}
               </div>
@@ -132,7 +137,7 @@ function GalleryCarousel() {
           type="button"
           className={styles.carouselButton}
           onClick={goPrev}
-          aria-label="Previous photos"
+          aria-label="Προηγούμενες φωτογραφίες"
         >
           <i className="bi bi-arrow-left"></i>
         </button>
@@ -140,7 +145,7 @@ function GalleryCarousel() {
           type="button"
           className={styles.carouselButton}
           onClick={goNext}
-          aria-label="Next photos"
+          aria-label="Επόμενες φωτογραφίες"
         >
           <i className="bi bi-arrow-right"></i>
         </button>
@@ -164,7 +169,7 @@ function MobileGalleryGrid() {
             }`}
             onClick={() => setLightboxIndex(i)}
           >
-            <img src={img.src} alt={img.alt} />
+            <img src={img.src} alt={img.alt} width={900} height={1200} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -181,7 +186,7 @@ function MobileGalleryGrid() {
             type="button"
             className={styles.lightboxClose}
             onClick={() => setLightboxIndex(null)}
-            aria-label="Close"
+            aria-label="Κλείσιμο"
           >
             <i className="bi bi-x-lg"></i>
           </button>
@@ -199,7 +204,7 @@ function MobileGalleryGrid() {
 
 function Gallery() {
   return (
-    <section className={styles.gallerySection}>
+    <section className={styles.gallerySection} aria-label="Φωτογραφίες από το Blend">
       <Reveal direction="up" threshold={0.3}>
         <GalleryCarousel />
       </Reveal>
