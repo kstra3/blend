@@ -1,14 +1,14 @@
 import styles from "./About.module.css";
-import logo from "../../assets/logos/mascot-dark.png";
-import kokoi from "../../assets/icons/kokoi-icon.png";
+import logo from "../../assets/logos/mascot-dark.webp";
+import kokoi from "../../assets/icons/kokoi-icon.webp";
 
 function About() {
   return (
     <section className={styles.aboutSection} id="about">
       <div className={styles.aboutContent}>
         <div className={styles.aboutHeader}>
-          <h1 className={styles.aboutTitle}>Our Story</h1>
-          <img src={kokoi} alt="Kokoi icon" className={styles.kokoiIcon} />
+          <h2 className={styles.aboutTitle}>Our Story</h2>
+          <img src={kokoi} alt="" aria-hidden="true" className={styles.kokoiIcon} />
         </div>
         <p
           className={styles.aboutText}
@@ -22,7 +22,7 @@ At Blend, coffee is more than a drink. It’s part of the rhythm of the day.`}</
         <p
           className={`${styles.aboutText} ${styles.aboutFooter}`}
         >{`Brewed for your everyday.`}</p>
-        <img src={logo} alt="Blend logo" className={styles.aboutLogo} />
+        <img src={logo} alt="Η μασκότ του Blend Street Espresso" loading="lazy" width={341} height={414} className={styles.aboutLogo} />
       </div>
     </section>
   );

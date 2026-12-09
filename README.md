@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Blend Street Espresso · blendstreetespresso.gr
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Vite + React + TypeScript site for Blend Street Espresso, Ταϋγέτου 6, Λαμία.
 
-Currently, two official plugins are available:
+## Build and deploy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `npm run dev` for local work.
+- `npm run build` builds into `dist/` and prerenders the home page into
+  `dist/index.html` (so Google and AI crawlers see the content without JavaScript).
+- Live site: Hostinger deploys the branch `hostinger-dist`, which holds only the
+  contents of `dist/`. After a build, push `dist/` to that branch and redeploy in
+  hPanel > Advanced > Git. `main` does not deploy by itself.
 
-## React Compiler
+## Business info, hours and menu (keep in sync with Google Business Profile)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The name, address, phone, hours and menu prices live in `src/data/business.ts`.
+When any of them changes, also update:
 
-## Expanding the Oxlint configuration
+- the JSON-LD in `index.html` and `links/index.html`
+- `public/llms.txt`
+- the Google Business Profile, so everything says the same thing
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Icons
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Favicons and app icons are in `public/` (favicon.ico, favicon.svg,
+apple-touch-icon.png, icon-192/512, maskable). The source vector of the mascot
+icon is `design/blend-mascot-icon.svg`.

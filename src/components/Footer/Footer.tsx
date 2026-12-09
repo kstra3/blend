@@ -1,5 +1,5 @@
 import styles from "./Footer.module.css";
-import mascotIcon from "../../assets/logos/mascot-light.png";
+import mascotIcon from "../../assets/logos/mascot-light.webp";
 import blendLogo from "../../assets/logos/logo-light.png";
 
 function Footer() {
@@ -7,24 +7,35 @@ function Footer() {
     <footer className={styles.footerSection}>
       <div className={styles.footerWrapper}>
         <div className={styles.logoWrapper}>
-          <img src={blendLogo} alt="Blend logo" className={styles.blendLogo} />
+          <img
+            src={blendLogo}
+            alt="Blend Street Espresso"
+            className={styles.blendLogo}
+            loading="lazy"
+            width={886}
+            height={305}
+          />
         </div>
 
         <div className={styles.footerTextWrapper}>
           <img
             src={mascotIcon}
-            alt="Blend Mascot"
+            alt=""
+            aria-hidden="true"
             className={styles.mascotIcon}
+            loading="lazy"
+            width={290}
+            height={352}
           />
         </div>
 
         <a
-          href="https://www.instagram.com/blend_street_espresso_?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
+          href="https://www.instagram.com/blend_street_espresso_/"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.footerInsta}
         >
-          <i className="bi bi-instagram"></i> INSTAGRAM
+          <i className="bi bi-instagram" aria-hidden="true"></i> INSTAGRAM
         </a>
       </div>
       <div className={styles.footerDivider} />

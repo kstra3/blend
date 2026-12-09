@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Visit.module.css";
 import { useInView } from "../../hooks/useInView";
+import { business } from "../../data/business";
 
 function Visit() {
   const { ref, inView } = useInView<HTMLDivElement>(0.25);
@@ -16,11 +17,11 @@ function Visit() {
   return (
     <section className={styles.visitSection} id="visit">
       <div className={styles.titleWrapper}>
-        <h1 className={styles.visitTitle}>VisiT Us</h1>
-        <h5 className={styles.visitSubtitle}>
+        <h2 className={styles.visitTitle}>VisiT Us</h2>
+        <p className={styles.visitSubtitle}>
           [Come for the coffee.
           <br /> Stay for the vibe.]
-        </h5>
+        </p>
       </div>
       <div className={styles.visitWrapper} ref={ref}>
         <div className={`${styles.mapWrapper} ${inView ? styles.visible : ""}`}>
@@ -31,27 +32,33 @@ function Visit() {
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             className={styles.mapFrame}
+            title="Χάρτης: Blend Street Espresso, Ταϋγέτου 6, Λαμία"
           ></iframe>
         </div>
       </div>
 
-      <div className={styles.visitFooter}>
-        <div className={styles.footerItem}>
-          <i className={`bi bi-geo-alt ${styles.footerIcon}`}></i>
-          <span>Ταϋγέτου 6, Λαμία</span>
-        </div>
+      <address className={styles.visitFooter}>
+        <a className={styles.footerItem} href={business.mapsUrl} target="_blank" rel="noopener">
+          <i className={`bi bi-geo-alt ${styles.footerIcon}`} aria-hidden="true"></i>
+          <span>
+            {business.street}, {business.city} {business.postalCode}
+          </span>
+        </a>
 
         <div className={styles.footerItem}>
-          <i className={`bi bi-clock ${styles.footerIcon}`}></i>
-          <span>Mon. - Sat. 05:00-21:00</span>
-          <span>Sun. 07:00-21:00</span>
+          <i className={`bi bi-clock ${styles.footerIcon}`} aria-hidden="true"></i>
+          {business.hours.map((h) => (
+            <span key={h.label}>
+              {h.label} {h.time}
+            </span>
+          ))}
         </div>
 
-        <div className={styles.footerItem}>
-          <i className={`bi bi-telephone ${styles.footerIcon}`}></i>
-          <span>22310-42200</span>
-        </div>
-      </div>
+        <a className={styles.footerItem} href={business.phoneHref}>
+          <i className={`bi bi-telephone ${styles.footerIcon}`} aria-hidden="true"></i>
+          <span>{business.phoneDisplay}</span>
+        </a>
+      </address>
 
       <a
         href="#home"
