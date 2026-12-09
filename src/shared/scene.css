@@ -1,0 +1,70 @@
+/* Shared "Blend interior" look: ribbed white wall, warm LED wash, swaying monstera. */
+
+:root {
+  --led: rgba(255, 238, 200, 0.95);
+  --rib-a: #f3f2f0;
+  --rib-b: #e2e1de;
+}
+
+.wall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--rib-a) 0 12px, var(--rib-b) 12px 15px, #fff 15px 17px),
+    var(--rib-a);
+}
+
+/* LED strip glow, like the lit wall in the shop */
+.wall::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 70%;
+  background: radial-gradient(ellipse 70% 100% at 50% 100%, var(--led), rgba(255, 238, 200, 0) 70%);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* fade the wall into the page background */
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(239, 237, 237, 0) 40%, var(--bg, #efeded) 100%);
+}
+
+.leaf {
+  position: absolute;
+  width: var(--w, 130px);
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  transform: rotate(var(--r, 0deg));
+  animation: sway var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate;
+  filter: drop-shadow(0 10px 14px rgba(47, 69, 61, 0.22));
+}
+
+@keyframes sway {
+  from { transform: rotate(calc(var(--r, 0deg) - 4deg)); }
+  to   { transform: rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  50% { opacity: 0.55; }
+  52% { opacity: 1; }
+  54% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .wall::before { animation: none; }
+}

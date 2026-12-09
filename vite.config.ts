@@ -10,6 +10,10 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         links: resolve(__dirname, 'links/index.html'),
+        notFound: resolve(__dirname, '404.html'),
+        forbidden: resolve(__dirname, '403.html'),
+        serverError: resolve(__dirname, '500.html'),
+        maintenance: resolve(__dirname, 'maintenance.html'),
       },
     },
   },
