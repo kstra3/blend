@@ -2,6 +2,7 @@ import { useRef } from "react";
 import blendLogo from "../../assets/logos/logo-dark.png";
 import blendLogoMobile from "../../assets/logos/logo-mobile.png";
 import styles from "./Navbar.module.css";
+import { business } from "../../data/business";
 
 function Navbar() {
   const togglerRef = useRef<HTMLButtonElement>(null);
@@ -25,6 +26,8 @@ function Navbar() {
                 src={blendLogo}
                 alt="Blend - Street Espresso"
                 className={styles.logo}
+                width={1085}
+                height={331}
               />
             </picture>
           </a>
@@ -39,7 +42,7 @@ function Navbar() {
             data-bs-target="#navMenu"
             aria-controls="navMenu"
             aria-expanded="false"
-            aria-label="Toggle navigation"
+            aria-label="Μενού πλοήγησης"
           >
             <span className={styles.bar}></span>
             <span className={styles.bar}></span>
@@ -76,6 +79,19 @@ function Navbar() {
                   onClick={closeMenu}
                 >
                   Visit Us
+                </a>
+              </li>
+              <li className="nav-item">
+                <a
+                  className={`nav-link ${styles.navCta}`}
+                  href={business.woltUrl}
+                  target="_blank"
+                  rel="noopener"
+                  data-track="wolt"
+                  data-track-loc="nav"
+                  onClick={closeMenu}
+                >
+                  <i className="bi bi-bicycle" aria-hidden="true" /> Delivery
                 </a>
               </li>
             </ul>

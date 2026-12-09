@@ -13,6 +13,12 @@ export const business = {
   mapsUrl: "https://maps.google.com/?cid=10681557245944897703",
   instagram: "https://www.instagram.com/blend_street_espresso_/",
   tiktok: "https://www.tiktok.com/@blend_street_espresso_",
+  // TODO(Dimo): βάλε το ακριβές link του καταστήματος στη Wolt
+  // (π.χ. https://wolt.com/el/grc/lamia/restaurant/blend-street-espresso).
+  // Μέχρι τότε ανοίγει τη Wolt στη Λαμία.
+  woltUrl: "https://wolt.com/el/grc/lamia",
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Blend+Street+Espresso,+%CE%A4%CE%B1%CF%8B%CE%B3%CE%AD%CF%84%CE%BF%CF%85+6,+%CE%9B%CE%B1%CE%BC%CE%AF%CE%B1",
   hours: [
     { label: "Δευτέρα – Σάββατο", time: "05:00 – 21:00" },
     { label: "Κυριακή", time: "07:00 – 21:00" },
@@ -50,4 +56,16 @@ export const foodMenu: MenuSection = {
     { name: "Μάφινς", price: "1,50 €" },
     { name: "Σνακς", price: "1,50 €" },
   ],
+};
+
+// Opening hours in minutes after midnight, Greek local time. 0 = Sunday.
+// Mirrors business.hours above and the JSON-LD in index.html.
+export const openingMinutes: Record<number, [number, number]> = {
+  0: [7 * 60, 21 * 60],
+  1: [5 * 60, 21 * 60],
+  2: [5 * 60, 21 * 60],
+  3: [5 * 60, 21 * 60],
+  4: [5 * 60, 21 * 60],
+  5: [5 * 60, 21 * 60],
+  6: [5 * 60, 21 * 60],
 };

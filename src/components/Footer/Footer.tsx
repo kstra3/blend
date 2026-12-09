@@ -1,6 +1,7 @@
 import styles from "./Footer.module.css";
 import mascotIcon from "../../assets/logos/mascot-light.webp";
 import blendLogo from "../../assets/logos/logo-light.png";
+import { business } from "../../data/business";
 
 function Footer() {
   return (
@@ -29,14 +30,17 @@ function Footer() {
           />
         </div>
 
-        <a
-          href="https://www.instagram.com/blend_street_espresso_/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.footerInsta}
-        >
-          <i className="bi bi-instagram" aria-hidden="true"></i> INSTAGRAM
-        </a>
+        <nav className={styles.footerLinks} aria-label="Social και παραγγελίες">
+          <a href={business.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram" data-track-loc="footer">
+            <i className="bi bi-instagram" aria-hidden="true"></i> Instagram
+          </a>
+          <a href={business.tiktok} target="_blank" rel="noopener noreferrer" data-track="tiktok" data-track-loc="footer">
+            <i className="bi bi-tiktok" aria-hidden="true"></i> TikTok
+          </a>
+          <a href={business.woltUrl} target="_blank" rel="noopener" data-track="wolt" data-track-loc="footer">
+            <i className="bi bi-bicycle" aria-hidden="true"></i> Wolt
+          </a>
+        </nav>
       </div>
       <div className={styles.footerDivider} />
 

@@ -17,17 +17,43 @@
 }
 
 :root {
+  /* brand */
   --fistiki: #bdcabc;
   --prasino: #3e594f;
   --bg: #efeded;
+  /* from the shop: deep leaf shade, LED glow, the yellow terrace tables */
+  --prasino-deep: #2c4239;
+  --glow: #a8dcc4;
+  --led: #ffe8be;
+  --mustard: #e2c53a;
+  --ink: #1f2a25;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background-color: var(--bg);
+  color: var(--ink);
   margin: 0;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--fistiki);
+  color: var(--prasino-deep);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 3px;
 }

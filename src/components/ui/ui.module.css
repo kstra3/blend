@@ -1,0 +1,178 @@
+/* ---------- Monstera leaf ---------- */
+.leaf {
+  position: absolute;
+  width: var(--w, 140px);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 2%;
+  transform: rotate(var(--r, 0deg));
+  animation: sway var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate;
+  filter: drop-shadow(0 14px 18px rgba(31, 48, 42, 0.22));
+  z-index: 2;
+}
+
+@keyframes sway {
+  from { transform: rotate(calc(var(--r, 0deg) - 3.5deg)); }
+  to   { transform: rotate(calc(var(--r, 0deg) + 3.5deg)); }
+}
+
+/* ---------- Open now badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.45rem 0.95rem 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-family: "Gothic", system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--prasino);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(62, 89, 79, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-height: 2.25rem;
+}
+
+.badgeDark {
+  color: var(--fistiki);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(189, 202, 188, 0.3);
+}
+
+.badge strong { font-weight: 800; }
+.badgeNote { opacity: 0.8; }
+
+.dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9aa59b;
+  flex-shrink: 0;
+}
+
+.badgeOpen .dot { background: #3fae74; }
+.badgeOpen .dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #3fae74;
+  animation: ping 2.4s ease-out infinite;
+}
+.badgeClosed .dot { background: var(--mustard); }
+.badgePending { opacity: 0.85; }
+
+@keyframes ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ---------- Action buttons ---------- */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.7rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  font-family: "Gothic", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.btn i { font-size: 1.15rem; line-height: 1; }
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 3px;
+}
+
+.btnPrimary {
+  background: var(--prasino);
+  color: #f4f7f3;
+  box-shadow: 0 10px 24px -10px rgba(62, 89, 79, 0.75);
+}
+.btnPrimary:hover { color: #fff; background: var(--prasino-deep); box-shadow: 0 16px 30px -12px rgba(62, 89, 79, 0.8); }
+
+.btnGhost {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--prasino);
+  box-shadow: inset 0 0 0 1.5px var(--prasino);
+}
+.btnGhost:hover { color: var(--prasino); background: #fff; }
+
+.btnWolt {
+  background: var(--fistiki);
+  color: var(--prasino-deep);
+}
+.btnWolt:hover { color: var(--prasino-deep); background: #cbd7ca; }
+
+.btnSub { font-weight: 600; opacity: 0.75; }
+
+/* Inline variant (inside dark sections) */
+.actions_inline .btnGhost {
+  background: transparent;
+  color: var(--fistiki);
+  box-shadow: inset 0 0 0 1.5px var(--fistiki);
+}
+.actions_inline .btnPrimary { background: #f4f7f3; color: var(--prasino-deep); box-shadow: none; }
+
+/* Sticky bar variant */
+.actions_bar {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+.actions_bar .btn {
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 56px;
+  padding: 0.45rem 0.3rem;
+  border-radius: 16px;
+  font-size: 0.82rem;
+}
+.actions_bar .btnSub { display: none; }
+
+@media (max-width: 767.98px) {
+  .actions_hero {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .actions_hero .btn {
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 64px;
+    padding: 0.55rem 0.3rem;
+    border-radius: 18px;
+    font-size: 0.88rem;
+  }
+  .actions_hero .btn i { font-size: 1.3rem; }
+  .actions_hero .btnSub { display: none; }
+  .actions_inline { grid-template-columns: 1fr; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf { animation: none; }
+  .badgeOpen .dot::after { animation: none; display: none; }
+  .btn, .btn:hover, .btn:active { transition: none; transform: none; }
+}

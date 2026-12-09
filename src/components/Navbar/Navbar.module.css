@@ -42,7 +42,8 @@
 .navLink {
   color: var(--color-green, #2f5d4f);
   font-weight: 600;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
+  font-family: "Gothic", system-ui, sans-serif;
   padding: 0 !important;
   transition: opacity 0.2s ease;
 }
@@ -51,6 +52,25 @@
 .navLink:focus {
   color: var(--color-green, #2f5d4f);
   opacity: 0.6;
+}
+
+.navCta {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.15rem !important;
+  border-radius: 999px;
+  background: var(--prasino);
+  color: #f4f7f3 !important;
+  font-weight: 800;
+  font-size: 1.05rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navCta:hover,
+.navCta:focus-visible {
+  background: var(--prasino-deep);
+  transform: translateY(-2px);
 }
 
 .toggler {
@@ -104,5 +124,9 @@
 
   .navLink {
     padding: 0.65rem 0 !important;
+  }
+
+  .navCta {
+    margin: 0.4rem 0 0.2rem;
   }
 }

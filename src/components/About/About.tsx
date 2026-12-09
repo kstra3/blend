@@ -1,28 +1,62 @@
 import styles from "./About.module.css";
 import logo from "../../assets/logos/mascot-dark.webp";
 import kokoi from "../../assets/icons/kokoi-icon.webp";
+import bench600 from "../../assets/images/bench-led-600.webp";
+import bench900 from "../../assets/images/bench-led-900.webp";
+import Reveal from "../Reveal/Reveal";
+import { Leaf } from "../ui/ui";
 
 function About() {
   return (
     <section className={styles.aboutSection} id="about">
-      <div className={styles.aboutContent}>
-        <div className={styles.aboutHeader}>
-          <h2 className={styles.aboutTitle}>Our Story</h2>
-          <img src={kokoi} alt="" aria-hidden="true" className={styles.kokoiIcon} />
-        </div>
-        <p
-          className={styles.aboutText}
-        >{`Good coffee. Good energy. Good moments.`}</p>
-        <p
-          className={styles.aboutText}
-        >{`Blend was born from a simple idea: coffee should fit naturally into everyday life.
-A place for a quick espresso on the go, a slow morning coffee, or a moment to pause between everything else.
-We keep things simple — quality coffee, a relaxed atmosphere, and a little bit of character in every cup.
-At Blend, coffee is more than a drink. It’s part of the rhythm of the day.`}</p>
-        <p
-          className={`${styles.aboutText} ${styles.aboutFooter}`}
-        >{`Brewed for your everyday.`}</p>
-        <img src={logo} alt="Η μασκότ του Blend Street Espresso" loading="lazy" width={341} height={414} className={styles.aboutLogo} />
+      <div className={styles.grid}>
+        <Reveal direction="left">
+          <figure className={styles.photo}>
+            <img
+              src={bench900}
+              srcSet={`${bench600} 600w, ${bench900} 900w`}
+              sizes="(max-width: 767.98px) 80vw, 420px"
+              width={900}
+              height={1200}
+              loading="lazy"
+              decoding="async"
+              alt="Ο φωτισμένος ραβδωτός τοίχος και ο πράσινος καναπές μέσα στο Blend"
+            />
+            <figcaption className={styles.caption}>Ταϋγέτου 6 · μέσα στο Blend</figcaption>
+          </figure>
+          <Leaf className={styles.leaf} width={170} rotate={-150} duration={9} />
+        </Reveal>
+
+        <Reveal direction="up" delay={120}>
+          <div className={styles.aboutContent}>
+            <div className={styles.aboutHeader}>
+              <h2 className={styles.aboutTitle}>Our Story</h2>
+              <img src={kokoi} alt="" aria-hidden="true" loading="lazy" className={styles.kokoiIcon} />
+            </div>
+            <p className={styles.aboutLead}>Good coffee. Good energy. Good moments.</p>
+            <p className={styles.aboutText}>
+              Blend was born from a simple idea: coffee should fit naturally into everyday life. A
+              place for a quick espresso on the go, a slow morning coffee, or a moment to pause
+              between everything else.
+            </p>
+            <p className={styles.aboutText}>
+              We keep things simple — quality coffee, a relaxed atmosphere, and a little bit of
+              character in every cup. At Blend, coffee is more than a drink. It’s part of the
+              rhythm of the day.
+            </p>
+            <div className={styles.signoff}>
+              <img
+                src={logo}
+                alt="Η μασκότ του Blend Street Espresso"
+                loading="lazy"
+                width={341}
+                height={414}
+                className={styles.aboutLogo}
+              />
+              <p className={styles.aboutFooter}>Brewed for your everyday.</p>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

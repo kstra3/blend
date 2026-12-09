@@ -3,6 +3,7 @@ import styles from "./Gallery.module.css";
 import coffeeIcon from "../../assets/icons/coffee-icon.webp";
 import cupIcon from "../../assets/icons/koupa-icon.webp";
 import Reveal from "../Reveal/Reveal";
+import { Leaf } from "../ui/ui";
 import { useInView } from "../../hooks/useInView";
 
 import chairs from "../../assets/gallery-images/blend-chair-image-01.webp";
@@ -17,11 +18,17 @@ import table from "../../assets/gallery-images/blend-table-image.webp";
 import seating from "../../assets/gallery-images/magazi-mesa.webp";
 import counter from "../../assets/gallery-images/pagkoi.webp";
 import cups from "../../assets/gallery-images/potiria.webp";
+import logoWall from "../../assets/gallery-images/blend-logo-wall.webp";
+import terrace from "../../assets/gallery-images/blend-terrace.webp";
+import entranceNight from "../../assets/gallery-images/blend-entrance-night.webp";
 
 const images = [
   { src: seating, alt: "Το εσωτερικό του Blend Street Espresso στη Λαμία με τραπέζια" },
   { src: cups, alt: "Ποτήρια καφέ Blend με το λογότυπο" },
   { src: counter, alt: "Ο πάγκος του Blend όπου ετοιμάζεται ο καφές" },
+  { src: logoWall, alt: "Ο φωτισμένος τοίχος με το λογότυπο και τον τιμοκατάλογο του Blend" },
+  { src: terrace, alt: "Η σκεπαστή βεράντα του Blend με τα πράσινα καθίσματα" },
+  { src: entranceNight, alt: "Η είσοδος του Blend το βράδυ, με το κίτρινο τραπέζι στη βεράντα" },
   { src: chairs, alt: "Καρέκλες στον χώρο του Blend" },
   { src: coffeemaking1, alt: "Barista ετοιμάζει espresso στο Blend" },
   { src: coffeemaking2, alt: "Παρασκευή καφέ στη μηχανή espresso του Blend" },
@@ -100,12 +107,14 @@ function GalleryCarousel() {
           src={coffeeIcon}
           alt=""
           aria-hidden="true"
+          loading="lazy"
           className={`${styles.icon} ${styles.coffeeIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <img
           src={cupIcon}
           alt=""
           aria-hidden="true"
+          loading="lazy"
           className={`${styles.icon} ${styles.cupIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <div className={styles.carouselViewport}>
@@ -123,6 +132,7 @@ function GalleryCarousel() {
                     className={styles.galleryImage}
                     width={900}
                     height={1200}
+                    loading="lazy"
                     decoding="async"
                   />
                 ))}
@@ -205,6 +215,7 @@ function MobileGalleryGrid() {
 function Gallery() {
   return (
     <section className={styles.gallerySection} aria-label="Φωτογραφίες από το Blend">
+      <Leaf className={styles.leaf} width={150} rotate={200} duration={8} delay={1} />
       <Reveal direction="up" threshold={0.3}>
         <GalleryCarousel />
       </Reveal>

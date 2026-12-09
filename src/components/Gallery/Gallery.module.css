@@ -2,9 +2,15 @@
   display: flex;
   justify-content: center;
   max-width: 1900px;
-  margin: 5px auto;
-  padding: 0 2rem;
+  margin: 0 auto;
+  padding: 4.5rem 2rem 1rem;
   position: relative;
+}
+
+.leaf {
+  top: -30px;
+  right: 3%;
+  z-index: 7;
 }
 
 .carouselWrapper {
@@ -47,8 +53,14 @@
   width: 100%;
   aspect-ratio: 5/7;
   object-fit: cover;
+  border-radius: 22px;
+  background: #dfe3dd;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.pageSlide .galleryImage:nth-child(2) {
+  border-radius: 999px 999px 22px 22px;
 }
 
 .carouselControls {
@@ -138,7 +150,11 @@
 
 @media (max-width: 767.98px) {
   .gallerySection {
-    padding: 0 1rem;
+    padding: 3rem 1rem 0;
+  }
+
+  .leaf {
+    display: none;
   }
 
   .coffeeIcon,
