@@ -3,41 +3,31 @@ import styles from "./Gallery.module.css";
 import coffeeIcon from "../../assets/icons/coffee-icon.webp";
 import cupIcon from "../../assets/icons/koupa-icon.webp";
 import Reveal from "../Reveal/Reveal";
-import { Leaf } from "../ui/ui";
-import { useInView } from "../../hooks/useInView";
+import { useInView, useOffscreen } from "../../hooks/useInView";
+import { Clump, Foliage } from "../Foliage/Foliage";
 
-import chairs from "../../assets/gallery-images/blend-chair-image-01.webp";
+import benchLed from "../../assets/images/bench-led-900.webp";
 import coffeemaking1 from "../../assets/gallery-images/blend-coffeemaking-image-01.webp";
-import coffeemaking2 from "../../assets/gallery-images/blend-coffeemaking-image-02.webp";
-import coffeemaking3 from "../../assets/gallery-images/blend-coffeemaking-image-03.webp";
-import couch1 from "../../assets/gallery-images/blend-couch-image-01.webp";
-import couch2 from "../../assets/gallery-images/blend-couch-image-02.webp";
-import cupsClose from "../../assets/gallery-images/blend-cups-image-01.webp";
-import front from "../../assets/gallery-images/blend-front-image.webp";
 import table from "../../assets/gallery-images/blend-table-image.webp";
-import seating from "../../assets/gallery-images/magazi-mesa.webp";
-import counter from "../../assets/gallery-images/pagkoi.webp";
-import cups from "../../assets/gallery-images/potiria.webp";
-import logoWall from "../../assets/gallery-images/blend-logo-wall.webp";
-import terrace from "../../assets/gallery-images/blend-terrace.webp";
-import entranceNight from "../../assets/gallery-images/blend-entrance-night.webp";
+import cupsClose from "../../assets/gallery-images/blend-cups-image-01.webp";
+import takeawaySign from "../../assets/gallery-images/blend-takeaway-sign.webp";
+import coffeemaking3 from "../../assets/gallery-images/blend-coffeemaking-image-03.webp";
+import couch2 from "../../assets/gallery-images/blend-couch-image-02.webp";
+import terraceLong from "../../assets/gallery-images/blend-terrace-long.webp";
+import chairs from "../../assets/gallery-images/blend-chair-image-01.webp";
 
+// 9 photos = 3 pages of 3. Only real shop photos without faces, prices or
+// Christmas decorations (studio/DESIGN.md §5.1).
 const images = [
-  { src: seating, alt: "Το εσωτερικό του Blend Street Espresso στη Λαμία με τραπέζια" },
-  { src: cups, alt: "Ποτήρια καφέ Blend με το λογότυπο" },
-  { src: counter, alt: "Ο πάγκος του Blend όπου ετοιμάζεται ο καφές" },
-  { src: logoWall, alt: "Ο φωτισμένος τοίχος με το λογότυπο και τον τιμοκατάλογο του Blend" },
-  { src: terrace, alt: "Η σκεπαστή βεράντα του Blend με τα πράσινα καθίσματα" },
-  { src: entranceNight, alt: "Η είσοδος του Blend το βράδυ, με το κίτρινο τραπέζι στη βεράντα" },
-  { src: chairs, alt: "Καρέκλες στον χώρο του Blend" },
-  { src: coffeemaking1, alt: "Barista ετοιμάζει espresso στο Blend" },
-  { src: coffeemaking2, alt: "Παρασκευή καφέ στη μηχανή espresso του Blend" },
-  { src: coffeemaking3, alt: "Σερβίρισμα καφέ στο Blend Street Espresso" },
-  { src: couch1, alt: "Καναπές για καθιστικό στο Blend" },
-  { src: couch2, alt: "Γωνιά με καναπέ και φυτά στο Blend" },
-  { src: cupsClose, alt: "Κοντινό σε ποτήρια καφέ Blend" },
-  { src: front, alt: "Η πρόσοψη του Blend Street Espresso στην Ταϋγέτου 6, Λαμία" },
-  { src: table, alt: "Τραπέζι με καφέ στο Blend" },
+  { src: benchLed, alt: "Ο φωτισμένος ραβδωτός τοίχος και ο πράσινος καναπές μέσα στο Blend" },
+  { src: coffeemaking1, alt: "Espresso τρέχει από τη μηχανή στο Blend" },
+  { src: table, alt: "Καφές Blend στο κίτρινο τραπέζι" },
+  { src: cupsClose, alt: "Ποτήρια Blend μπροστά στον φωτισμένο ραβδωτό τοίχο" },
+  { src: takeawaySign, alt: "Η πινακίδα Take away · ολιγόλεπτη στάση έξω από το Blend" },
+  { src: coffeemaking3, alt: "Freddo σερβίρεται σε ποτήρια Blend" },
+  { src: couch2, alt: "Ο πράσινος καναπές κάτω από το φως LED στο Blend" },
+  { src: terraceLong, alt: "Η σκεπαστή βεράντα του Blend με τη ριγέ τέντα και τα πράσινα καθίσματα" },
+  { src: chairs, alt: "Καφές Blend σε πράσινη καρέκλα στη βεράντα" },
 ];
 
 const PAGE_SIZE = 3;
@@ -125,16 +115,17 @@ function GalleryCarousel() {
             {pages.map((group, i) => (
               <div className={styles.pageSlide} key={i}>
                 {group.map((img) => (
-                  <img
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    className={styles.galleryImage}
-                    width={900}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <span key={img.src} className={`${styles.frame} photo-frame`}>
+                    <img
+                      src={img.src}
+                      alt={img.alt}
+                      className={styles.galleryImage}
+                      width={900}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
                 ))}
               </div>
             ))}
@@ -213,9 +204,21 @@ function MobileGalleryGrid() {
 }
 
 function Gallery() {
+  const { ref, offscreenProps } = useOffscreen<HTMLElement>();
+
   return (
-    <section className={styles.gallerySection} aria-label="Φωτογραφίες από το Blend">
-      <Leaf className={styles.leaf} width={150} rotate={200} duration={8} delay={1} />
+    <section
+      className={styles.gallerySection}
+      aria-label="Φωτογραφίες από το Blend"
+      ref={ref}
+      {...offscreenProps}
+    >
+      {/* edgeLeft: a kentia clump and a monstera at the outer edge */}
+      <Clump className={styles.edgeLeft}>
+        <Foliage i={6} kind="kentia" size={230} rotate={38} tone="back" sway="slow" />
+        <Foliage i={7} kind="kentia" size={200} rotate={62} tone="mid" sway="slow" parallax="mid" />
+      </Clump>
+      <Foliage i={8} kind="monstera" size={180} rotate={-150} tone="mid" sway="med" className={styles.edgeMonstera} />
       <Reveal direction="up" threshold={0.3}>
         <GalleryCarousel />
       </Reveal>

@@ -2,8 +2,9 @@ import styles from "./Menu.module.css";
 import foodMenuImg from "../../assets/images/menu-fagita.webp";
 import drinkMenuImg from "../../assets/images/menu-kafedes.webp";
 import { business, coffeeMenu, foodMenu, type MenuSection } from "../../data/business";
-import { Leaf } from "../ui/ui";
 import Reveal from "../Reveal/Reveal";
+import { PothosStrand, Vine } from "../Foliage/Foliage";
+import { useOffscreen } from "../../hooks/useInView";
 
 // The menus are designed images. The same items are listed as text for
 // search engines, AI assistants and screen readers (from src/data/business.ts).
@@ -23,10 +24,13 @@ function MenuText({ section }: { section: MenuSection }) {
 }
 
 function Menu() {
+  const { ref, offscreenProps } = useOffscreen<HTMLElement>();
+
   return (
-    <section className={styles.menuSection} id="menu">
-      <Leaf className={styles.leafLeft} width={200} rotate={-35} duration={8} />
-      <Leaf className={styles.leafRight} width={160} rotate={30} duration={10} delay={3} />
+    <section className={styles.menuSection} id="menu" ref={ref} {...offscreenProps}>
+      {/* the vine continues down the left edge; menus stay clear of foliage */}
+      <Vine side="left" />
+      <PothosStrand i={10} length={140} leaves={4} sway="none" className={styles.mobileStrand} />
       <div className={styles.menuHeader}>
         <h2 className={styles.menuTitle}>Our Menu</h2>
         <p className={styles.menuSubtitle}>[Grab. Sip. Go]</p>
@@ -61,6 +65,7 @@ function Menu() {
       </div>
 
       <div className={styles.order}>
+        <span className={styles.counter} aria-hidden="true" />
         <p className={styles.orderText}>
           Δεν προλαβαίνεις να περάσεις; <strong>Σου τον φέρνουμε.</strong>
         </p>

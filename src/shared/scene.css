@@ -25,7 +25,6 @@
   bottom: 0;
   height: 70%;
   background: radial-gradient(ellipse 70% 100% at 50% 100%, var(--led), rgba(255, 238, 200, 0) 70%);
-  animation: breathe 6s ease-in-out infinite;
 }
 
 /* fade the wall into the page background */
@@ -66,5 +65,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leaf, .wall::before { animation: none; }
+  .leaf { animation: none; }
 }

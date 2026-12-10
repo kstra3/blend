@@ -1,27 +1,29 @@
-.reveal {
+/* Content is only hidden while JS runs (html.js is set by an inline script in
+   index.html), so the prerendered HTML is complete without JS. */
+:global(html.js) .reveal {
   opacity: 0;
   transition:
-    opacity 0.7s ease-out,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s ease-out,
+    transform 0.45s var(--ease-settle);
 }
 
-.up {
-  transform: translateY(40px);
+:global(html.js) .up {
+  transform: translateY(16px);
 }
-.left {
-  transform: translateX(-60px);
+:global(html.js) .left {
+  transform: translateX(-16px);
 }
-.right {
-  transform: translateX(60px);
+:global(html.js) .right {
+  transform: translateX(16px);
 }
 
-.reveal.visible {
+:global(html.js) .reveal.visible {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  :global(html.js) .reveal {
     transition: none;
     transform: none;
     opacity: 1;

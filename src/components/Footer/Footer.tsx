@@ -2,10 +2,19 @@ import styles from "./Footer.module.css";
 import mascotIcon from "../../assets/logos/mascot-light.webp";
 import blendLogo from "../../assets/logos/logo-light.png";
 import { business } from "../../data/business";
+import { Foliage, PothosStrand } from "../Foliage/Foliage";
+import { useOffscreen } from "../../hooks/useInView";
 
 function Footer() {
+  const { ref, offscreenProps } = useOffscreen<HTMLElement>();
+
   return (
-    <footer className={styles.footerSection}>
+    <footer className={styles.footerSection} ref={ref} {...offscreenProps}>
+      {/* footerShelf: the lit shelf with trailing pothos, and a monstera at the corner */}
+      <span className={`led-shelf ${styles.shelf}`} aria-hidden="true" />
+      <PothosStrand i={20} length={180} leaves={5} dark tone="mid" className={`${styles.strand} ${styles.strand1}`} />
+      <PothosStrand i={21} length={240} leaves={6} dark tone="front" className={`${styles.strand} ${styles.strand2}`} />
+      <Foliage i={22} kind="monstera" size={200} rotate={200} dark tone="mid" parallax="mid" className={styles.monstera} />
       <div className={styles.footerWrapper}>
         <div className={styles.logoWrapper}>
           <img

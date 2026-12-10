@@ -1,47 +1,6 @@
-import type { CSSProperties } from "react";
-import monstera from "../../shared/monstera.svg";
 import { business } from "../../data/business";
 import { useOpenNow } from "../../hooks/useOpenNow";
 import styles from "./ui.module.css";
-
-/** A monstera leaf that sways from its stem. Decorative only. */
-export function Leaf({
-  className = "",
-  width = 140,
-  rotate = 0,
-  duration = 7,
-  delay = 0,
-  style,
-}: {
-  className?: string;
-  width?: number;
-  rotate?: number;
-  duration?: number;
-  delay?: number;
-  style?: CSSProperties;
-}) {
-  return (
-    <img
-      src={monstera}
-      alt=""
-      aria-hidden="true"
-      width={200}
-      height={250}
-      loading="lazy"
-      decoding="async"
-      className={`${styles.leaf} ${className}`}
-      style={
-        {
-          "--w": `${width}px`,
-          "--r": `${rotate}deg`,
-          "--t": `${duration}s`,
-          "--d": `${-delay}s`,
-          ...style,
-        } as CSSProperties
-      }
-    />
-  );
-}
 
 /** "Ανοιχτά τώρα · κλείνει 21:00". Empty placeholder until mounted. */
 export function OpenBadge({ tone = "light" }: { tone?: "light" | "dark" }) {
@@ -89,6 +48,9 @@ export function ActionButtons({
       >
         <i className="bi bi-geo-alt-fill" aria-hidden="true" />
         <span>Οδηγίες</span>
+        <svg className={styles.btnLeaf} viewBox="-28 -4 56 70" aria-hidden="true" focusable="false">
+          <use href="#f-pothos" x="-28" y="-4" width="56" height="70" />
+        </svg>
       </a>
       <a
         className={`${styles.btn} ${styles.btnGhost}`}

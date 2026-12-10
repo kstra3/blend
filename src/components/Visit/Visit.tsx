@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import styles from "./Visit.module.css";
-import { useInView } from "../../hooks/useInView";
+import { useInView, useOffscreen } from "../../hooks/useInView";
 import { useOpenNow } from "../../hooks/useOpenNow";
 import { business } from "../../data/business";
-import terrace600 from "../../assets/images/terrace-night-600.webp";
-import terrace900 from "../../assets/gallery-images/blend-entrance-night.webp";
-import { OpenBadge, Leaf } from "../ui/ui";
+import sign600 from "../../assets/images/visit-sign-600.webp";
+import sign900 from "../../assets/gallery-images/blend-front-image.webp";
+import { OpenBadge } from "../ui/ui";
+import { Foliage } from "../Foliage/Foliage";
 
 const week = [
   { day: 1, label: "Δευτέρα" },
@@ -22,6 +23,7 @@ const timeFor = (day: number) => (day === 0 ? "07:00 – 21:00" : "05:00 – 21:
 function Visit() {
   const { ref, inView } = useInView<HTMLDivElement>(0.2);
   const { today } = useOpenNow();
+  const { ref: sectionRef, offscreenProps } = useOffscreen<HTMLElement>();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -32,7 +34,8 @@ function Visit() {
   }, []);
 
   return (
-    <section className={styles.visitSection} id="visit">
+    <section className={styles.visitSection} id="visit" ref={sectionRef} {...offscreenProps}>
+      <span className={styles.wall} aria-hidden="true" />
       <div className={styles.titleWrapper}>
         <h2 className={styles.visitTitle}>VisiT Us</h2>
         <p className={styles.visitSubtitle}>[Come for the coffee. Stay for the vibe.]</p>
@@ -40,8 +43,9 @@ function Visit() {
 
       <div className={`${styles.layout} ${inView ? styles.visible : ""}`} ref={ref}>
         <div className={styles.card}>
-          <Leaf className={styles.leaf} width={150} rotate={150} duration={8} />
-          <OpenBadge tone="dark" />
+          {/* a monstera hanging from the card corner, outside the text box */}
+          <Foliage i={19} kind="monstera" size={150} rotate={150} tone="mid" sway="med" className={styles.leaf} />
+          <OpenBadge />
 
           <address className={styles.address}>
             <span className={styles.label}>Διεύθυνση</span>
@@ -94,16 +98,16 @@ function Visit() {
               title="Χάρτης: Blend Street Espresso, Ταϋγέτου 6, Λαμία"
             ></iframe>
           </div>
-          <figure className={styles.photo}>
+          <figure className={`${styles.photo} photo-frame`}>
             <img
-              src={terrace900}
-              srcSet={`${terrace600} 600w, ${terrace900} 900w`}
+              src={sign900}
+              srcSet={`${sign600} 600w, ${sign900} 900w`}
               sizes="(max-width: 767.98px) 45vw, 240px"
               width={900}
               height={1200}
               loading="lazy"
               decoding="async"
-              alt="Η βεράντα του Blend το βράδυ, με το κίτρινο τραπέζι και τα πράσινα καθίσματα"
+              alt="Η φωτεινή ταμπέλα του Blend πάνω από τη ριγέ τέντα, Ταϋγέτου 6"
             />
           </figure>
         </div>

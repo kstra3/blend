@@ -1,30 +1,45 @@
 .banner {
-  margin-top: 0;
   position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
-
   background-image: url("../../assets/images/visitus-1920.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: clip;
 }
 
+/* the existing deep-green wash over the façade duotone */
 .overlay {
   position: absolute;
   inset: 0;
+  background: rgba(44, 66, 57, 0.7);
 }
+
+.canopy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* bannerCanopy: all four edges, an empty ~70% x 60% ellipse stays around the line */
+.tl { top: -70px; left: 4%; }
+.leftClump { left: -40px; top: 78%; }
+.tr { top: -80px; right: 6%; }
+.bl { top: calc(100% + 30px); left: -40px; }
+.kr { right: -110px; top: 22%; }
+.br { top: calc(100% + 20px); right: 12%; }
+.strand { top: 0; left: 30%; }
 
 .bannerText {
   position: relative;
-  z-index: 1;
-  font-family: "Network";
-  font-size: 5rem;
+  z-index: 2;
+  font-family: "Network", sans-serif;
+  font-size: clamp(2rem, 5.2vw, 5rem);
   line-height: 1.4;
   text-align: center;
   color: #fff;
@@ -32,14 +47,7 @@
   padding: 0 2rem;
 }
 
-.highlight {
-  color: #fff;
-  text-shadow:
-    0 0 5px #a8dcc4,
-    0 0 12px #a8dcc4,
-    0 0 25px #6fbf9a,
-    0 0 45px #4a9c78;
-}
+.highlight { color: var(--led); }
 
 @media (max-width: 767.98px) {
   .banner {
@@ -52,24 +60,12 @@
     padding: 0 1.5rem;
     letter-spacing: 0;
   }
-}
 
-@keyframes flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
-.highlight {
-  animation: flicker 3s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .highlight {
-    animation: none;
-  }
+  /* 4 instances, corners only */
+  .tr, .bl, .strand, .kl2 { display: none; }
+  .tl { --w: 170px !important; top: -50px; left: -30px; }
+  .br { --w: 170px !important; right: -20px; }
+  .kl1 { --w: 170px !important; }
+  .leftClump { top: 100%; left: -20px; }
+  .kr { --w: 170px !important; right: -80px; top: -40px; }
 }

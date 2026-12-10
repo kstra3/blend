@@ -17,7 +17,9 @@ function Ticker() {
       {words.map((w) => (
         <li key={w}>
           <span>{w}</span>
-          <i className="bi bi-asterisk" aria-hidden="true" />
+          <svg className={styles.sep} viewBox="-28 -4 56 70" aria-hidden="true" focusable="false">
+            <use href="#f-pothos" x="-28" y="-4" width="56" height="70" />
+          </svg>
         </li>
       ))}
     </ul>
@@ -25,6 +27,7 @@ function Ticker() {
 
   return (
     <div className={styles.ticker} role="presentation">
+      <span className={styles.valance} aria-hidden="true" />
       <div className={styles.track}>
         {row(false)}
         {row(true)}

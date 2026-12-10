@@ -17,21 +17,59 @@
 }
 
 :root {
-  /* brand */
-  --fistiki: #bdcabc;
-  --prasino: #3e594f;
-  --bg: #efeded;
-  /* from the shop: deep leaf shade, LED glow, the yellow terrace tables */
-  --prasino-deep: #2c4239;
-  --glow: #a8dcc4;
-  --led: #ffe8be;
-  --mustard: #e2c53a;
+  /* brand (kept) */
+  --fistiki: #bdcabc;      /* sage tile / leaf veins */
+  --prasino: #3e594f;      /* brand green, mid leaf */
+  --prasino-deep: #2c4239; /* back leaf, dark bands */
+  --bg: #efeded;           /* page ground */
+  --glow: #a8dcc4;         /* LED-on-green rim, sparing */
+  --led: #ffe8be;          /* warm LED strip */
+  --mustard: #e2c53a;      /* the yellow table: one accent per viewport */
   --ink: #1f2a25;
+
+  /* sampled from the shop photos */
+  --wall: #f4f3f0;         /* lit rib face */
+  --wall-rib: #e2e1de;     /* rib shadow */
+  --leaf-lit: #557a69;     /* front leaf catching light (decorative only) */
+  --leaf-night: #22362e;   /* back leaf on dark bands */
+  --velvet: #5e8f80;       /* bench velvet (decorative fields only) */
+  --planter: #f6f5f2;      /* white reed planters / shelf */
+  --awning: #4f7566;       /* awning stripe green */
+  --muted: #4f6359;        /* secondary text on light */
+  --shadow-ink: rgba(31, 42, 37, 0.16); /* cut-out shadow */
+
+  /* type scale */
+  --t-display: clamp(3rem, 7vw, 6rem);
+  --t-h2: clamp(2.4rem, 5vw, 4rem);
+  --t-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --t-lead: clamp(1.05rem, 1.4vw, 1.25rem);
+  --t-body: 1.0625rem;
+  --t-sub: clamp(0.95rem, 1.2vw, 1.1rem);
+  --t-small: 0.875rem;
+
+  /* spacing, radius */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --section-y: clamp(64px, 10vw, 144px);
+  --r-sign: 28px 28px 4px 4px;  /* the real takeaway sign */
+  --r-table: 18px;              /* the folding table tops */
+  --r-pill: 999px;
+  --r-glass: 4px;
+
+  /* motion */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* the ribbed wall (Hero, About, Visit only) */
+  --ribs: repeating-linear-gradient(90deg, var(--wall) 0 13px, var(--wall-rib) 13px 15px, #fff 15px 16px);
 }
 
 html {
   scroll-padding-top: 1rem;
+  scrollbar-color: var(--prasino) var(--wall);
+  caret-color: var(--prasino);
 }
+
+a { text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -56,4 +94,24 @@ a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--mustard);
   outline-offset: 3px;
+}
+
+/* Framed photo: the takeaway-sign corners, the white trim mat and the LED kiss from below */
+.photo-frame {
+  position: relative;
+  border-radius: var(--r-sign);
+  overflow: hidden;
+  box-shadow: 0 0 0 8px #fff, 0 30px 60px -30px rgba(31, 48, 42, 0.5);
+}
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 232, 190, 0.3), rgba(255, 232, 190, 0) 38%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f, .vine *, .px, .heroIntro * { animation: none !important; transition: none !important; }
 }

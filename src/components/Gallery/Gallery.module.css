@@ -3,15 +3,14 @@
   justify-content: center;
   max-width: 1900px;
   margin: 0 auto;
-  padding: 4.5rem 2rem 1rem;
+  padding: 4.5rem 2rem 3.5rem;
   position: relative;
+  overflow: clip;
 }
 
-.leaf {
-  top: -30px;
-  right: 3%;
-  z-index: 7;
-}
+/* edgeLeft cluster: 45% off the outer edge, 30-60% of the height */
+.edgeLeft { left: 0; top: 62%; z-index: 0; }
+.edgeMonstera { left: -100px; top: 28%; z-index: 0; }
 
 .carouselWrapper {
   position: relative;
@@ -43,7 +42,15 @@
   display: flex;
   width: 33.3333%;
   flex-shrink: 0;
-  gap: 15px;
+  gap: 28px;
+  padding: 10px 10px 34px;
+}
+
+.frame {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  background: #dfe3dd;
 }
 
 .galleryImage {
@@ -53,15 +60,10 @@
   width: 100%;
   aspect-ratio: 5/7;
   object-fit: cover;
-  border-radius: 22px;
-  background: #dfe3dd;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.pageSlide .galleryImage:nth-child(2) {
-  border-radius: 999px 999px 22px 22px;
-}
 
 .carouselControls {
   position: absolute;
@@ -80,24 +82,26 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border: none;
+  border: 1.5px solid var(--prasino);
   border-radius: 50%;
-  background: var(--prasino);
-  color: var(--fistiki);
+  background: var(--bg);
+  color: var(--prasino);
   font-size: 1.2rem;
   cursor: pointer;
   pointer-events: auto;
   z-index: 6;
   transition:
-    transform 0.2s ease,
-    background 0.2s ease;
+    background-color 0.15s ease-out,
+    color 0.15s ease-out,
+    transform 0.1s ease-out;
 }
 
 .carouselButton:hover,
 .carouselButton:focus-visible {
-  background: #2f473f;
-  transform: translateY(-2px);
+  background: var(--prasino);
+  color: #fff;
 }
+.carouselButton:active { transform: scale(0.98); }
 
 .coffeeIcon {
   top: calc(100% - 2% - 105px);
@@ -153,9 +157,8 @@
     padding: 3rem 1rem 0;
   }
 
-  .leaf {
-    display: none;
-  }
+  .edgeLeft { display: none; }
+  .edgeMonstera { --w: 140px !important; left: auto; right: -56px; top: 18%; }
 
   .coffeeIcon,
   .cupIcon {
@@ -179,11 +182,15 @@
     height: 100%;
     padding: 0;
     border: 0;
-    border-radius: 14px;
+    border-radius: var(--r-sign);
     overflow: hidden;
+    box-shadow: 0 0 0 4px #fff;
+    transition: transform 0.1s ease-out;
     cursor: pointer;
     background: none;
   }
+
+  .mobileGridItem:active { transform: scale(0.98); }
 
   .mobileGridItemNarrow {
     aspect-ratio: 3 / 4;

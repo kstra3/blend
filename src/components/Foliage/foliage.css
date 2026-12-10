@@ -1,0 +1,170 @@
+/* The plant design language (DESIGN.md §4). Global on purpose: every section uses it. */
+
+.f-vein { stroke: var(--fistiki); }
+
+/* ---------- One motif ---------- */
+.f {
+  position: absolute;
+  display: block;
+  width: var(--w);
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(var(--r, 0deg));
+  z-index: 1;
+}
+.f svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.f .sh { color: var(--shadow-ink); transform: translate(6px, 10px); }
+.f--flip svg { transform: scaleX(-1); }
+/* the svg is mirrored, so mirror the offset to keep the shadow falling down-right */
+.f--flip .sh { transform: translate(-6px, 10px); }
+
+.f--monstera { height: calc(var(--w) * 1.2); transform-origin: 50% 0%; }
+.f--kentia { height: calc(var(--w) * 1.3333); transform-origin: 49% 99%; }
+.f--pothos { height: calc(var(--w) * 1.25); transform-origin: 50% 6%; }
+.f--strand { transform-origin: 50% 0%; }
+
+/* depth tones on light grounds */
+.f--back { color: var(--prasino-deep); }
+.f--mid { color: var(--prasino); }
+.f--front { color: var(--leaf-lit); }
+/* on dark bands */
+.f--dark.f--back { color: var(--leaf-night); }
+.f--dark.f--mid { color: #2f4a40; }
+.f--dark.f--front { color: var(--leaf-lit); }
+.f--dark .sh { color: rgba(0, 0, 0, 0.28); }
+
+/* A clump: a zero-size base point; fronds grow from it */
+.f-clump { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; }
+.f-clump > .f--kentia { left: calc(var(--w) * -0.49); bottom: calc(var(--w) * -0.0133); }
+.f-clump > .f--monstera { left: calc(var(--w) * -0.5); top: 0; }
+
+/* ---------- Moment D: ambient sway (the separate `rotate` property) ---------- */
+.f[data-sway] { animation: sway var(--t, 9s) ease-in-out var(--delay, 0s) infinite alternate; }
+.f[data-sway="med"] { --amp: 2.5deg; }
+.f[data-sway="slow"] { --amp: 1.5deg; }
+@keyframes sway {
+  from { rotate: calc(var(--amp) * -1); }
+  to { rotate: var(--amp); }
+}
+/* sections out of view pause their plants (set by useOffscreen) */
+[data-offscreen] .f[data-sway] { animation-play-state: paused; }
+
+/* ---------- Moment C: parallax at section edges (the separate `translate` property) ---------- */
+.px--back { --d: 18px; }
+.px--mid { --d: 32px; }
+.px--front { --d: 48px; }
+@supports (animation-timeline: view()) {
+  .px {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  /* a swaying parallax element runs both, on separate properties */
+  .px[data-sway] {
+    animation:
+      drift linear both,
+      sway var(--t, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+    animation-timeline: view(), auto;
+    animation-range: cover 0% cover 100%, normal;
+  }
+}
+@keyframes drift {
+  from { translate: 0 var(--d); }
+  to { translate: 0 calc(var(--d) * -1); }
+}
+@media (max-width: 767.98px) {
+  .px { animation: none; }
+  .px[data-sway] { animation: sway var(--t, 9s) ease-in-out var(--delay, 0s) infinite alternate; }
+}
+
+/* ---------- Moment B: the scroll vine ---------- */
+.vine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+.vine--right { right: 16px; }
+.vine--left { left: 16px; }
+.vine-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vine-stem {
+  fill: none;
+  stroke: var(--prasino);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.vine-leaf { z-index: 2; translate: -50% -6%; }
+.vine-leaf .sh { transform: translate(3px, 5px); }
+
+@supports (animation-timeline: view()) {
+  .vine-stem {
+    animation: grow linear both;
+    animation-timeline: --vine;
+    animation-range: entry 15% cover 70%;
+  }
+  .vine-leaf {
+    animation: unfurl cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 70%;
+  }
+}
+@keyframes grow {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes unfurl {
+  from { transform: rotate(calc(var(--r) - 25deg)) scale(0.2); opacity: 0; }
+  to { transform: rotate(var(--r)) scale(1); opacity: 1; }
+}
+@media (max-width: 991.98px) {
+  .vine { display: none; }
+}
+
+/* ---------- M5 Reed ledge divider ---------- */
+.reed-ledge {
+  position: relative;
+  height: 96px;
+  margin-bottom: 24px;
+  background: var(--bg);
+}
+.reed-ledge::after {
+  /* the LED under the planter */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 96px;
+  height: 24px;
+  background: linear-gradient(var(--led), transparent);
+  opacity: 0.5;
+}
+.reed-svg { display: block; width: 100%; height: 96px; overflow: visible; }
+.reed { stroke: var(--awning); stroke-width: 3; }
+.reed-node { stroke: var(--prasino-deep); stroke-width: 3.2; stroke-dasharray: 1.5 19; }
+.reed-planter { fill: var(--planter); }
+.reed-edge { stroke: var(--wall-rib); stroke-width: 1; }
+.reed-svg--mob { display: none; }
+@media (max-width: 767.98px) {
+  .reed-svg--desk { display: none; }
+  .reed-svg--mob { display: block; }
+}
+
+/* ---------- LED shelf line (Hero bottom, Footer top) ---------- */
+.led-shelf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #fffaf0;
+  box-shadow: 0 -10px 40px 8px rgba(255, 232, 190, 0.55);
+  pointer-events: none;
+}
+
+/* ---------- Reduced motion: everything rests in its final pose ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .f, .vine *, .px { animation: none !important; transition: none !important; }
+}

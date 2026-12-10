@@ -4,6 +4,8 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./index.css";
+// global plant styles load before the component modules, so section rules can override them
+import "./components/Foliage/foliage.css";
 import App from "./App.tsx";
 
 const root = document.getElementById("root")!;

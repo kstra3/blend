@@ -10,6 +10,8 @@ import Banner from "./components/Banner/Banner";
 import Ticker from "./components/Ticker/Ticker";
 import StickyBar from "./components/StickyBar/StickyBar";
 import Consent from "./components/Consent/Consent";
+import FoliageSprite from "./components/Foliage/FoliageSprite";
+import { ReedLedge } from "./components/Foliage/Foliage";
 import { bindTrackedClicks, initAnalytics } from "./lib/analytics";
 
 function App() {
@@ -20,14 +22,17 @@ function App() {
 
   return (
     <div className="App">
+      <FoliageSprite />
       <Navbar />
       <main>
         <Hero />
         <Ticker />
         <Gallery />
+        <ReedLedge />
         <About />
         <Menu />
         <Banner />
+        <ReedLedge />
         <Visit />
       </main>
       <Footer />

@@ -1,8 +1,23 @@
 .aboutSection {
   position: relative;
-  padding: 7rem 2rem 6rem;
+  isolation: isolate;
+  overflow: clip;
+  padding: var(--section-y) 2rem;
   color: var(--prasino);
+  view-timeline-name: --vine;
+  view-timeline-axis: block;
 }
+
+/* ribbed wall at 60% over the page ground */
+.wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ribs);
+  opacity: 0.6;
+}
+
+.mobileStrand { display: none; }
 
 .grid {
   max-width: 1120px;
@@ -18,30 +33,16 @@
 .photo {
   position: relative;
   margin: 0;
-  border-radius: 999px 999px 28px 28px;
-  overflow: hidden;
   aspect-ratio: 3 / 4;
   background: #d9dfd8;
-  box-shadow:
-    0 0 0 10px #f7f6f4,
-    0 40px 70px -35px rgba(31, 48, 42, 0.6);
 }
 
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 70% 50%;
   display: block;
-}
-
-/* warm LED wash on top of the photo, matches the hero */
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(90% 50% at 50% 62%, rgba(255, 232, 190, 0.35), rgba(255, 232, 190, 0) 70%);
-  mix-blend-mode: soft-light;
-  pointer-events: none;
 }
 
 .caption {
@@ -57,7 +58,6 @@
   white-space: nowrap;
 }
 
-.leaf { left: -70px; bottom: -50px; }
 
 .aboutContent { max-width: 34rem; }
 
@@ -71,7 +71,7 @@
 
 .aboutTitle {
   margin: 0 0 1.2rem;
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: var(--t-h2);
   line-height: 1;
 }
 
@@ -109,10 +109,15 @@
 @media (max-width: 767.98px) {
   .aboutSection { padding: 4rem 1.15rem 3.5rem; }
   .grid { grid-template-columns: 1fr; gap: 2.8rem; }
-  .photo { max-width: 300px; margin: 0 auto; box-shadow: 0 0 0 7px #f7f6f4, 0 30px 50px -30px rgba(31, 48, 42, 0.6); }
-  .leaf { display: none; }
+  .photo { max-width: 300px; margin: 0 auto; }
+
   .aboutContent { text-align: left; }
   .aboutLead { font-size: 1.2rem; }
   .aboutText { font-size: 1.02rem; }
   .kokoiIcon { height: 1.8rem; }
+}
+
+/* below 992px the vine is not rendered: a static strand hangs at the top-right instead */
+@media (max-width: 991.98px) {
+  .mobileStrand { display: block; top: 0; right: 10px; }
 }

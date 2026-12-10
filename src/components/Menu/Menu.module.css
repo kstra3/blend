@@ -1,16 +1,26 @@
 .menuSection {
   position: relative;
-  overflow: hidden;
-  background-image:
-    radial-gradient(60% 40% at 50% 0%, rgba(168, 220, 196, 0.18), rgba(168, 220, 196, 0) 70%),
-    radial-gradient(40% 30% at 85% 85%, rgba(255, 232, 190, 0.08), rgba(255, 232, 190, 0) 70%);
-  margin-top: 60px;
-  padding-top: 60px;
-  color: var(--fistiki);
-  border: 1px solid var(--prasino);
-  background-color: var(--prasino);
-  border-radius: 35rem 35rem 0 0;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: var(--s-8);
+  color: var(--prasino);
+  background-color: var(--bg);
+  view-timeline-name: --vine;
+  view-timeline-axis: block;
 }
+
+/* M4 fern tile, very faint (the only place it appears) */
+.menuSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../../shared/fern-tile.svg") 0 0 / 140px repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.mobileStrand { display: none; }
 
 .menuHeader {
   position: relative;
@@ -19,25 +29,25 @@
   align-items: center;
   justify-content: center;
   padding-top: 1rem;
-  gap: 0;
+  gap: 0.4rem;
   margin-bottom: 1rem;
-  font-family: "Network";
 }
 
 .menuTitle {
   padding: 0;
-  font-size: 5rem;
   margin: 0.2rem;
-  position: relative;
-  display: inline-block;
+  font-family: "Network", sans-serif;
+  font-size: var(--t-h2);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--prasino);
 }
 
 .menuSubtitle {
-  font-family: "GothicItalic";
-  color: white;
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.2;
+  font-family: "GothicItalic", "Gothic", sans-serif;
+  color: var(--muted);
+  font-size: var(--t-sub);
+  line-height: 1.3;
   margin: 0;
 }
 
@@ -48,13 +58,10 @@
   gap: 1.5rem;
   margin: 0 auto;
   max-width: 1400px;
-  padding: 50px 1rem 70px;
+  padding: 50px 120px 70px;
   position: relative;
   z-index: 2;
 }
-
-.leafLeft { top: 12%; left: -50px; opacity: 0.9; filter: brightness(0.82) drop-shadow(0 14px 18px rgba(0,0,0,.3)); }
-.leafRight { top: 40%; right: -30px; opacity: 0.9; filter: brightness(0.82) drop-shadow(0 14px 18px rgba(0,0,0,.3)); }
 
 .order {
   position: relative;
@@ -63,17 +70,33 @@
   flex-direction: column;
   align-items: center;
   gap: 1.1rem;
-  padding: 0 1.5rem 90px;
+  padding: 0 1.5rem 104px;
   text-align: center;
+}
+
+/* sage-tile counter band the order row sits on */
+.counter {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  height: 56px;
+  transform: translateX(-50%);
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 30%),
+    repeating-linear-gradient(90deg, #b9c6bb 0 22px, #e8ede7 22px 24px),
+    #b9c6bb;
+  box-shadow: inset 0 6px 0 #f7f7f5;
 }
 
 .orderText {
   margin: 0;
   font-family: "Gothic", system-ui, sans-serif;
   font-size: 1.3rem;
-  color: #e4ece3;
+  color: var(--ink);
 }
-.orderText strong { color: #fff; }
+.orderText strong { color: var(--prasino); }
 
 .orderButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
 
@@ -84,17 +107,18 @@
   gap: 0.55rem;
   min-height: 52px;
   padding: 0.8rem 1.4rem;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-family: "Gothic", system-ui, sans-serif;
   font-weight: 800;
   font-size: 1.02rem;
   text-decoration: none;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  transition: transform 0.1s ease-out, background-color 0.15s ease-out, color 0.15s ease-out;
 }
 .woltBtn { background: var(--fistiki); color: var(--prasino-deep); }
-.woltBtn:hover { background: #d3ddd2; color: var(--prasino-deep); transform: translateY(-2px); }
-.callBtn { color: var(--fistiki); box-shadow: inset 0 0 0 1.5px rgba(189, 202, 188, 0.6); }
-.callBtn:hover { color: #fff; transform: translateY(-2px); }
+.woltBtn:hover { background: #cbd7ca; color: var(--prasino-deep); }
+.callBtn { color: var(--prasino); background: rgba(255, 255, 255, 0.78); box-shadow: inset 0 0 0 1.5px var(--prasino); }
+.callBtn:hover { color: var(--prasino); background: #fff; }
+.woltBtn:active, .callBtn:active { transform: scale(0.98); }
 
 .menuImage {
   display: block;
@@ -107,11 +131,11 @@
   display: block;
   height: 100%;
   width: auto;
+  border-radius: var(--r-sign);
+  box-shadow: 0 0 0 8px #fff, 0 30px 60px -30px rgba(31, 48, 42, 0.5);
 }
 
-.drinkMenu {
-  height: 620px;
-}
+.drinkMenu { height: 620px; }
 
 .foodMenu {
   height: 650px;
@@ -120,13 +144,8 @@
 }
 
 @media (max-width: 991.98px) {
-  .menuSection {
-    border-radius: 20rem 20rem 0 0;
-  }
-
-  .menuTitle {
-    font-size: 4rem;
-  }
+  .mobileStrand { display: block; top: 0; left: 10px; }
+  .menuContent { padding: 50px 1rem 70px; }
 
   .menuImage {
     width: 330px;
@@ -145,19 +164,7 @@
 }
 
 @media (max-width: 767.98px) {
-  .menuSection {
-    margin-top: 40px;
-    padding-top: 30px;
-    border-radius: 10rem 10rem 0 0;
-  }
-
-  .menuTitle {
-    font-size: 2.5rem;
-  }
-
-  .menuSubtitle {
-    font-size: 1rem;
-  }
+  .menuSection { padding-top: 30px; }
 
   .menuContent {
     flex-direction: column;
@@ -165,9 +172,10 @@
     padding: 30px 2rem 60px;
   }
 
+  .menuContent > div { width: 100%; }
+
   .menuImage {
     width: 100%;
-    max-width: 4000px;
     height: auto;
   }
 
@@ -181,17 +189,10 @@
     width: calc(100% - 1px);
     margin-left: 20px;
   }
-}
 
-.menuImage img {
-  border-radius: 18px;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
-}
+  .menuImage img { box-shadow: 0 0 0 6px #fff, 0 24px 50px -30px rgba(31, 48, 42, 0.5); }
 
-@media (max-width: 767.98px) {
-  .leafLeft { width: 130px; left: -45px; top: 4%; }
-  .leafRight { display: none; }
-  .order { padding-bottom: 60px; }
+  .order { padding-bottom: 84px; }
   .orderText { font-size: 1.1rem; }
   .woltBtn, .callBtn { width: 100%; justify-content: center; }
   .orderButtons { width: 100%; flex-direction: column; }
@@ -199,9 +200,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .woltBtn, .callBtn { transition: none; }
-  .woltBtn:hover, .callBtn:hover { transform: none; }
-}
-
-@media (max-width: 767.98px) {
-  .menuContent > div { width: 100%; }
 }

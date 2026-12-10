@@ -1,30 +1,36 @@
 import styles from "./About.module.css";
 import logo from "../../assets/logos/mascot-dark.webp";
 import kokoi from "../../assets/icons/kokoi-icon.webp";
-import bench600 from "../../assets/images/bench-led-600.webp";
-import bench900 from "../../assets/images/bench-led-900.webp";
+import palmBench600 from "../../assets/images/about-palm-bench-600.webp";
+import palmBench900 from "../../assets/images/about-palm-bench-900.webp";
 import Reveal from "../Reveal/Reveal";
-import { Leaf } from "../ui/ui";
+import { PothosStrand, Vine } from "../Foliage/Foliage";
+import { useOffscreen } from "../../hooks/useInView";
 
 function About() {
+  const { ref, offscreenProps } = useOffscreen<HTMLElement>();
+
   return (
-    <section className={styles.aboutSection} id="about">
+    <section className={styles.aboutSection} id="about" ref={ref} {...offscreenProps}>
+      <span className={styles.wall} aria-hidden="true" />
+      {/* the pothos vine grows down the right edge with scroll (desktop) */}
+      <Vine side="right" />
+      <PothosStrand i={9} length={140} leaves={4} sway="none" className={styles.mobileStrand} />
       <div className={styles.grid}>
         <Reveal direction="left">
-          <figure className={styles.photo}>
+          <figure className={`${styles.photo} photo-frame`}>
             <img
-              src={bench900}
-              srcSet={`${bench600} 600w, ${bench900} 900w`}
+              src={palmBench900}
+              srcSet={`${palmBench600} 600w, ${palmBench900} 900w`}
               sizes="(max-width: 767.98px) 80vw, 420px"
               width={900}
               height={1200}
               loading="lazy"
               decoding="async"
-              alt="Ο φωτισμένος ραβδωτός τοίχος και ο πράσινος καναπές μέσα στο Blend"
+              alt="Πράσινος βελούδινος καναπές και φοίνικας σε γλάστρα δίπλα στον ραβδωτό τοίχο του Blend"
             />
             <figcaption className={styles.caption}>Ταϋγέτου 6 · μέσα στο Blend</figcaption>
           </figure>
-          <Leaf className={styles.leaf} width={170} rotate={-150} duration={9} />
         </Reveal>
 
         <Reveal direction="up" delay={120}>
