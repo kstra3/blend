@@ -151,6 +151,10 @@
 @media (max-width: 767.98px) {
   .reed-svg--desk { display: none; }
   .reed-svg--mob { display: block; }
+  /* one band on phones: no separate LED strip or gap under the planter */
+  .reed-ledge { margin-bottom: 0; height: 72px; }
+  .reed-ledge::after { display: none; }
+  .reed-svg { height: 72px; }
 }
 
 /* ---------- LED shelf line (Hero bottom, Footer top) ---------- */

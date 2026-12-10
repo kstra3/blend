@@ -26,7 +26,7 @@ const images = [
   { src: takeawaySign, alt: "Η πινακίδα Take away · ολιγόλεπτη στάση έξω από το Blend" },
   { src: coffeemaking3, alt: "Freddo σερβίρεται σε ποτήρια Blend" },
   { src: couch2, alt: "Ο πράσινος καναπές κάτω από το φως LED στο Blend" },
-  { src: terraceLong, alt: "Η σκεπαστή βεράντα του Blend με τη ριγέ τέντα και τα πράσινα καθίσματα" },
+  { src: terraceLong, alt: "Πράσινες καρέκλες και θερμάστρες στη σκεπαστή βεράντα του Blend" },
   { src: chairs, alt: "Καφές Blend σε πράσινη καρέκλα στη βεράντα" },
 ];
 
@@ -95,6 +95,8 @@ function GalleryCarousel() {
         <img
           ref={iconRef}
           src={coffeeIcon}
+          width={425}
+          height={485}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -102,6 +104,8 @@ function GalleryCarousel() {
         />
         <img
           src={cupIcon}
+          width={591}
+          height={478}
           alt=""
           aria-hidden="true"
           loading="lazy"

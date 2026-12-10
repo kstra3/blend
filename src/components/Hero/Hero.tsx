@@ -25,18 +25,6 @@ function Hero() {
 
       {/* heroHang: a pothos strand hanging from the top edge (desktop) */}
       <PothosStrand i={5} length={220} leaves={5} rotate={4} tone="mid" className={`${styles.hang} ${styles.settle}`} />
-
-      {/* heroFloor: a monstera standing on the counter band */}
-      <Foliage
-        i={4}
-        kind="monstera"
-        size={260}
-        rotate={165}
-        tone="mid"
-        sway="med"
-        className={`${styles.floor} ${styles.settle}`}
-      />
-
       <div className={styles.inner}>
         <div className={styles.copy}>
           <h1 className={`${styles.title} ${styles.rise}`}>

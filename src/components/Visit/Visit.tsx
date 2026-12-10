@@ -44,7 +44,7 @@ function Visit() {
       <div className={`${styles.layout} ${inView ? styles.visible : ""}`} ref={ref}>
         <div className={styles.card}>
           {/* a monstera hanging from the card corner, outside the text box */}
-          <Foliage i={19} kind="monstera" size={150} rotate={150} tone="mid" sway="med" className={styles.leaf} />
+          <Foliage i={19} kind="monstera" size={110} rotate={-105} tone="mid" sway="med" className={styles.leaf} />
           <OpenBadge />
 
           <address className={styles.address}>
@@ -89,7 +89,7 @@ function Visit() {
         <div className={styles.media}>
           <div className={styles.mapWrapper}>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d776.3997304167225!2d22.440614109909827!3d38.88741724794718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135f5bc0a1743b45%3A0x943c83b8cc8ba0a7!2sBlend%20Street%20Espresso!5e0!3m2!1sen!2sgr!4v1788493193872!5m2!1sen!2sgr"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d776.3997304167225!2d22.440614109909827!3d38.88741724794718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135f5bc0a1743b45%3A0x943c83b8cc8ba0a7!2sBlend%20Street%20Espresso!5e0!3m2!1sel!2sgr!4v1788493193872!5m2!1sel!2sgr"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"

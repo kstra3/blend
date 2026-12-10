@@ -42,6 +42,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 44px;
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
   font-family: "Gothic", sans-serif;
@@ -152,6 +153,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 44px;
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
   font-family: "Gothic", sans-serif;
@@ -181,7 +183,8 @@
 @media (max-width: 767.98px) {
   .footerSection { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .footerWrapper { padding-top: 4.5rem; }
-  .strand1 { display: none; }
-  .strand2 { left: auto; right: 12px; }
+  /* one short strand at the left edge, clear of the centred logo */
+  .strand2 { display: none; }
+  .strand1 { left: -10px; }
   .monstera { --w: 150px !important; right: -60px; }
 }

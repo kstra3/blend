@@ -22,7 +22,7 @@ function About() {
             <img
               src={palmBench900}
               srcSet={`${palmBench600} 600w, ${palmBench900} 900w`}
-              sizes="(max-width: 767.98px) 80vw, 420px"
+              sizes="(max-width: 767.98px) 80vw, 442px"
               width={900}
               height={1200}
               loading="lazy"
@@ -37,7 +37,7 @@ function About() {
           <div className={styles.aboutContent}>
             <div className={styles.aboutHeader}>
               <h2 className={styles.aboutTitle}>Our Story</h2>
-              <img src={kokoi} alt="" aria-hidden="true" loading="lazy" className={styles.kokoiIcon} />
+              <img src={kokoi} width={275} height={222} alt="" aria-hidden="true" loading="lazy" className={styles.kokoiIcon} />
             </div>
             <p className={styles.aboutLead}>Good coffee. Good energy. Good moments.</p>
             <p className={styles.aboutText}>

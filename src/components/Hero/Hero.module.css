@@ -226,13 +226,6 @@
   to { transform: rotate(var(--r)); }
 }
 
-/* heroFloor: petiole on the counter, blade leaning up and off the left edge, clear of the copy */
-.floor {
-  top: calc(100% - 66px);
-  left: -130px;
-  z-index: 1;
-}
-
 /* heroHang: hangs from just under the nav bar, so it never crosses the links */
 .hang {
   top: 96px;
@@ -240,9 +233,6 @@
   z-index: 1;
 }
 
-@media (max-width: 1239.98px) {
-  .floor { left: -190px; }
-}
 
 /* staggered copy entrance (final state is the base state) */
 .rise { animation: rise 0.6s var(--ease-settle) both; }
@@ -258,22 +248,8 @@
   to { opacity: 1; transform: none; }
 }
 
-/* ---------- Tablet ---------- */
+/* ---------- Tablet + mobile: one column up to 991px ---------- */
 @media (max-width: 991.98px) {
-  .inner {
-    grid-template-columns: 1fr 0.85fr;
-    column-gap: 2rem;
-  }
-  .copy { grid-column: 1; }
-  .paneWrap { grid-column: 2; }
-  .frond { --w: 200px !important; }
-  .cornerLeaf { --w: 120px !important; }
-  .hang { display: none; }
-  .floor { --w: 170px !important; --r: 200deg !important; left: auto; right: -68px; top: calc(100% - 60px); }
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 767.98px) {
   .hero {
     min-height: 0;
     padding: 5.6rem 0 0;
@@ -309,11 +285,19 @@
   .frond2 { --r: 2deg !important; }
   .frond3, .cornerLeaf { display: none; }
 
-  .floor { top: calc(100% - 50px); }
 
   .ledLine, .ledGlow { bottom: 56px; }
   .counter { height: 56px; }
 }
+
+/* tablet: keep the single column, but cap the photo so it stays a pane */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .paneWrap { max-width: 560px; }
+}
+
+/* sway pauses while the hero is offscreen */
+[data-offscreen] .frond[data-sway],
+[data-offscreen] .settle[data-sway] { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .rise, .pane, .ledLine, .ledGlow { animation: none; }

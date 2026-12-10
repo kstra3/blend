@@ -28,7 +28,7 @@
   font-family: "GothicItalic", sans-serif;
   font-size: var(--t-sub);
   color: var(--muted);
-  margin-bottom: 3.5rem;
+  margin-bottom: 5.5rem; /* room for the monstera on the card corner */
 }
 
 .layout {
@@ -68,7 +68,7 @@
 }
 
 /* petiole on the card corner, blade outside the text box */
-.leaf { top: 0; left: -75px; }
+.leaf { top: 36px; right: -40px; left: auto; }
 
 .label {
   display: block;
@@ -130,6 +130,9 @@
   display: grid;
   grid-template-columns: 1fr 0.42fr;
   gap: 1rem;
+  /* the card monstera tucks behind the map */
+  position: relative;
+  z-index: 2;
 }
 
 .mapWrapper {
@@ -146,7 +149,7 @@
   margin: 0;
   background: #d9dfd8;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; display: block; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 85%; display: block; }
 
 /* ---------- Back to top ---------- */
 .scrollTop {
@@ -182,7 +185,8 @@
   .visitSection { padding: 4rem 1rem 5rem; }
   .visitSubtitle { font-size: 1rem; margin-bottom: 2.2rem; }
   .card { padding: 1.8rem 1.3rem; }
-  .leaf { --w: 110px !important; --r: 225deg !important; top: 0; left: auto; right: -55px; }
+  .leaf { display: none; }
+  .visitSubtitle { margin-bottom: 3rem; }
   .address a { font-size: 1.15rem; }
   .cardButtons a { flex: 1 1 100%; justify-content: center; }
   .media { grid-template-columns: 1fr; }

@@ -92,8 +92,16 @@ body {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--mustard);
-  outline-offset: 3px;
+  outline: 3px solid var(--prasino-deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--mustard);
+}
+
+/* on dark grounds the deep-green ring would vanish: invert it */
+footer a:focus-visible,
+footer button:focus-visible,
+section[class*="banner"] a:focus-visible {
+  outline-color: #fffaf0;
 }
 
 /* Framed photo: the takeaway-sign corners, the white trim mat and the LED kiss from below */

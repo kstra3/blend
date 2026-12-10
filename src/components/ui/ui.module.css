@@ -23,7 +23,8 @@
 }
 
 .badge strong { font-weight: 800; }
-.badgeNote { opacity: 0.8; }
+.badgeNote { color: var(--muted); }
+.badgeDark .badgeNote { color: var(--fistiki); }
 
 .dot {
   position: relative;
@@ -95,8 +96,9 @@
 
 .btn:active { transform: scale(0.98); }
 .btn:focus-visible {
-  outline: 3px solid var(--mustard);
-  outline-offset: 3px;
+  outline: 3px solid var(--prasino-deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--mustard);
 }
 
 .btnPrimary {
@@ -119,7 +121,7 @@
 }
 .btnWolt:hover { color: var(--prasino-deep); background: #cbd7ca; }
 
-.btnSub { font-weight: 600; opacity: 0.75; }
+.btnSub { font-weight: 600; }
 
 /* Inline variant (inside dark sections) */
 .actions_inline .btnGhost {
