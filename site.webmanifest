@@ -1,0 +1,16 @@
+{
+  "name": "Blend Street Espresso",
+  "short_name": "Blend",
+  "description": "Street espresso στη Λαμία, Ταϋγέτου 6.",
+  "lang": "el",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#efeded",
+  "theme_color": "#3e594f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
