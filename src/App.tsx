@@ -7,6 +7,8 @@ import Menu from "./components/Menu/Menu";
 import Navbar from "./components/Navbar/Navbar";
 import Visit from "./components/Visit/Visit";
 import Banner from "./components/Banner/Banner";
+import FoliageSprite from "./components/Foliage/FoliageSprite";
+import "./components/Foliage/foliage.css";
 import Consent from "./components/Consent/Consent";
 import { bindTrackedClicks, initAnalytics } from "./lib/analytics";
 
@@ -18,6 +20,7 @@ function App() {
 
   return (
     <div className="App">
+      <FoliageSprite />
       <Navbar />
       <main id="main">
         <Hero />
