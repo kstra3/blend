@@ -46,6 +46,14 @@ function Footer() {
           >
             <i className="bi bi-tiktok" aria-hidden="true"></i> TIKTOK
           </a>
+          <a
+            href="https://wolt.com/el/grc/lamia/restaurant/blend-street-espresso"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footerInsta}
+          >
+            <i className="bi bi-bag" aria-hidden="true"></i> WOLT
+          </a>
         </div>
       </div>
       <div className={styles.footerDivider} />
