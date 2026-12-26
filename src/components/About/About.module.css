@@ -1,82 +1,614 @@
+/* OUR STORY: editorial two-column layout on the ribbed wall.
+   Base values are always the finished state. The hidden "before" states
+   only apply under [data-motion], which JS sets after mount (never with
+   reduced motion, never without JS). Only transform and opacity animate. */
+
 .aboutSection {
-  text-align: center;
-  justify-content: center;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wall: #f4f3f0;
+  position: relative;
   margin-top: 120px;
-  padding: 2rem;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 6vw, 6rem) clamp(4rem, 7vw, 6rem);
   color: var(--prasino);
+  overflow-x: clip;
+  isolation: isolate;
+  /* the scroll vine (Foliage kit) reads this timeline */
+  view-timeline-name: --vine;
+  view-timeline-axis: block;
+}
+
+/* ribbed white wall at 60% over the page ground */
+.aboutSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.6;
+  background: repeating-linear-gradient(90deg, var(--wall) 0 14px, var(--wall-rib) 14px 16px);
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ---------------- Plants ---------------- */
+.aboutSection .leafBack {
+  left: -70px;
+  top: 8%;
+  z-index: 0;
+  opacity: 0.9;
+}
+.aboutSection .leafFront {
+  left: 40%;
+  top: 34%;
+  z-index: 1;
+}
+.aboutSection .strand {
+  display: none;
+  right: 10px;
+  top: 0;
+}
+
+/* ---------------- Photo stack ---------------- */
+.media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.stackWrap {
+  position: relative;
+  width: min(100%, 420px);
+  perspective: 1100px;
+}
+
+.stack {
+  --fan: 1;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease);
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  /* the takeaway sign's shape: rounded top corners, square bottom */
+  border-radius: 32px 32px 8px 8px;
+  background: var(--fistiki);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.6) inset,
+    0 24px 48px -18px rgba(31, 42, 37, 0.38);
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.6s var(--ease);
+  will-change: transform;
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -14px)) scale(1.06);
+  transition: transform 0.6s var(--ease);
+}
+
+/* front photo */
+.card[data-pos="0"] {
+  z-index: 3;
+  transform: translate3d(0, 0, 40px) rotate(calc(var(--fan) * -2deg));
+}
+/* behind, peeking right */
+.card[data-pos="1"] {
+  z-index: 2;
+  transform: translate3d(calc(var(--fan) * 26%), calc(var(--fan) * 7%), 0) rotate(calc(var(--fan) * 8deg)) scale(0.84);
+}
+/* behind, peeking left */
+.card[data-pos="2"] {
+  z-index: 1;
+  transform: translate3d(calc(var(--fan) * -24%), calc(var(--fan) * 11%), -20px) rotate(calc(var(--fan) * -10deg)) scale(0.78);
+}
+.card[data-pos="1"] img,
+.card[data-pos="2"] img {
+  opacity: 0.92;
+}
+
+.next {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: -26px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--prasino);
+  color: #fff;
+  font-size: 1.05rem;
+  box-shadow: 0 10px 24px -10px rgba(31, 42, 37, 0.5);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background-color 0.3s;
+}
+.next:hover {
+  background: var(--prasino-deep);
+  transform: scale(1.05);
+}
+.next:focus-visible {
+  outline: 3px solid var(--prasino-deep);
+  outline-offset: 3px;
+}
+.next .bi {
+  transition: transform 0.3s var(--ease);
+}
+.next:hover .bi {
+  transform: translateX(3px);
+}
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: transform 0.3s var(--ease), opacity 0.3s;
+}
+.dot[data-on] {
+  background: #fff;
+  transform: scale(1.35);
+}
+
+/* ---------------- Copy ---------------- */
+.copy {
+  position: relative;
+  text-align: left;
 }
 
 .aboutHeader {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  font-family: "Network";
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
 }
 
 .aboutTitle {
+  margin: 0;
   padding: 0;
-  font-size: 5rem;
-  margin: 1.8rem;
-  position: relative;
+  font-family: "Network";
+  font-size: clamp(3rem, 6.4vw, 5.6rem);
+  line-height: 1;
+  color: var(--prasino);
+}
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-0.15em -0.1em -0.28em -0.1em);
+}
+.ch {
   display: inline-block;
 }
 
-.aboutText {
-  white-space: pre-line;
-  font-family: "Gothic";
-  font-size: 1.5rem;
-}
-
 .kokoiIcon {
+  width: auto;
+  height: clamp(2rem, 3.4vw, 3rem);
+  margin-top: -0.4rem;
+  transition: transform 0.6s var(--ease);
+}
+.aboutHeader:hover .kokoiIcon {
+  transform: rotate(200deg) scale(1.1);
+}
+
+.lead {
+  margin: 0 0 1.4rem;
+  font-family: "Gothic";
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.25;
+  color: var(--prasino-deep);
+}
+.leadPart {
+  display: inline-block;
+  margin-right: 0.3em;
+}
+
+.aboutText {
+  margin: 0 0 1.2rem;
+  font-family: "Gothic";
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--prasino);
+}
+
+.line {
+  display: block;
+  clip-path: inset(-0.2em -1em -0.35em -1em);
+}
+.line + .line {
+  margin-top: 0.35em;
+}
+.lineInner {
+  display: block;
+}
+
+/* the key phrase gets a sage marker swept under it */
+.hl {
+  position: relative;
+  z-index: 0;
+  color: var(--prasino-deep);
+  white-space: nowrap;
+}
+.hl::after {
+  content: "";
   position: absolute;
-  width: auto;
-  height: 3rem;
-  top: 0;
-  right: 38%;
+  z-index: -1;
+  left: -0.12em;
+  right: -0.12em;
+  bottom: 0.08em;
+  height: 0.42em;
+  border-radius: 0.2em;
+  background: var(--fistiki);
+  opacity: 0.9;
+  transform-origin: 0 50%;
+  transition: transform 0.9s var(--ease) calc(var(--d, 0s) + 0.45s);
 }
 
-.aboutLogo {
-  width: auto;
-  height: 5rem;
-  margin: 2rem;
-  flex-shrink: 0;
+.greek {
+  font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+  color: var(--prasino-deep);
 }
 
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.6rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem 0.5rem;
+  border-radius: 14px 14px 4px 4px;
+  background: var(--prasino);
+  color: #fff;
+  font-family: "Gothic";
+  font-size: 1rem;
+  line-height: 1.2;
+  box-shadow: 0 8px 18px -12px rgba(31, 42, 37, 0.6);
+  transition: transform 0.35s var(--ease), background-color 0.3s;
+}
+.chip:hover {
+  background: var(--prasino-deep);
+  transform: translateY(-3px);
+}
+.chip .bi {
+  font-size: 1.05em;
+  color: var(--led);
+}
+
+/* ---------------- Sign-off with the mascot ---------------- */
+.signoff {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 .aboutFooter {
+  margin: 0;
   font-family: "GothicItalic";
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  color: var(--prasino-deep);
 }
+.mascotBtn {
+  position: relative;
+  flex-shrink: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascotBtn:focus-visible {
+  outline: 3px solid var(--prasino-deep);
+  outline-offset: 2px;
+}
+.aboutLogo {
+  display: block;
+  width: auto;
+  height: 5.5rem;
+  transform-origin: 50% 100%;
+  transition: transform 0.4s var(--ease);
+}
+.mascotBtn:hover .aboutLogo {
+  transform: translateY(-4px) rotate(-6deg);
+}
+.bubble {
+  position: absolute;
+  left: 70%;
+  top: -0.9rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px 12px 12px 3px;
+  background: var(--prasino-deep);
+  color: #fff;
+  font-family: "Gothic";
+  font-size: 0.95rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px) scale(0.7);
+  transform-origin: 0 100%;
+  transition: opacity 0.25s, transform 0.35s var(--ease);
+  pointer-events: none;
+}
+.mascotBtn:hover .bubble,
+.mascotBtn:focus-visible .bubble,
+.mascotBtn[data-wave] .bubble {
+  opacity: 1;
+  transform: none;
+}
+.mascotBtn[data-wave] .aboutLogo {
+  animation: hop 0.9s var(--ease);
+}
+@keyframes hop {
+  0% { transform: none; }
+  20% { transform: translateY(-18px) rotate(-10deg); }
+  40% { transform: translateY(0) rotate(8deg); }
+  58% { transform: translateY(-8px) rotate(-6deg); }
+  76% { transform: translateY(0) rotate(3deg); }
+  100% { transform: none; }
+}
+
+/* ---------------- Reveal states (armed by JS only) ---------------- */
+.aboutSection[data-motion] [data-rv] {
+  transition:
+    opacity 0.9s var(--ease) var(--d, 0s),
+    transform 1s var(--ease) var(--d, 0s);
+}
+.aboutSection[data-motion] .leadPart:not([data-in]),
+.aboutSection[data-motion] .greek:not([data-in]),
+.aboutSection[data-motion] .chip:not([data-in]),
+.aboutSection[data-motion] .signoff:not([data-in]) {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.aboutSection[data-motion] .chip[data-in] {
+  /* keep the hover transition snappy once revealed */
+  transition: transform 0.35s var(--ease), background-color 0.3s, opacity 0.9s var(--ease) var(--d, 0s);
+}
+
+/* story lines rise inside their own mask */
+.aboutSection[data-motion] .lineInner {
+  transition: transform 1s var(--ease) var(--d, 0s), opacity 0.8s var(--ease) var(--d, 0s);
+}
+.aboutSection[data-motion] .line:not([data-in]) .lineInner {
+  opacity: 0;
+  transform: translateY(105%);
+}
+.aboutSection[data-motion] .line:not([data-in]) .hl::after {
+  transform: scaleX(0);
+}
+
+/* title letters */
+.aboutSection[data-motion] .ch {
+  transition: transform 1s var(--ease) var(--d, 0s);
+}
+.aboutSection[data-motion] .aboutTitle:not([data-in]) .ch {
+  transform: translateY(115%) rotate(8deg);
+}
+.aboutSection[data-motion] .kokoiIcon:not([data-in]) {
+  opacity: 0;
+  transform: translateY(-30px) scale(0.4) rotate(-50deg);
+}
+.aboutSection[data-motion] .kokoiIcon[data-in] {
+  transition: transform 0.9s cubic-bezier(0.34, 1.8, 0.64, 1) 0.35s, opacity 0.5s 0.35s;
+}
+
+/* the photo stack scales up out of the wall */
+.aboutSection[data-motion] .stack:not([data-in]) {
+  opacity: 0;
+  transform: translateY(40px) scale(0.94);
+}
+.aboutSection[data-motion] .stack[data-in] {
+  transition: transform 0.5s var(--ease), opacity 0.9s var(--ease);
+}
+
+/* ---------------- Tablet ---------------- */
+@media (max-width: 991.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .stackWrap {
+    width: min(70vw, 380px);
+  }
+  .copy {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .aboutSection .leafFront {
+    display: none;
+  }
+  .aboutSection .strand {
+    display: block;
+  }
+}
+
+/* ---------------- Phone ---------------- */
 @media (max-width: 767.98px) {
   .aboutSection {
-    padding: 0.5rem 1rem;
-    border-radius: 8rem 8rem 0 0;
+    margin-top: 72px;
+    padding: 3.5rem 1.25rem 3.5rem;
   }
-
+  .aboutSection .leafBack {
+    left: -90px;
+    top: 2%;
+    --w: 190px !important;
+    opacity: 0.55;
+  }
+  .stackWrap {
+    width: min(62vw, 300px);
+  }
+  .card[data-pos="1"] {
+    transform: translate3d(calc(var(--fan) * 22%), calc(var(--fan) * 6%), 0) rotate(calc(var(--fan) * 7deg)) scale(0.84);
+  }
+  .card[data-pos="2"] {
+    transform: translate3d(calc(var(--fan) * -22%), calc(var(--fan) * 9%), -20px) rotate(calc(var(--fan) * -8deg)) scale(0.78);
+  }
   .aboutHeader {
-    flex-direction: column;
-    gap: 0.5rem;
+    margin-bottom: 0.8rem;
   }
-
-  .aboutTitle {
-    font-size: 2.5rem;
-    margin: 0.8rem;
+  .chip {
+    font-size: 0.95rem;
   }
-
-  .aboutText {
-    font-size: 1.1rem;
-  }
-
   .aboutLogo {
-    height: 3rem;
-    margin: 1rem;
+    height: 4.5rem;
   }
+  .aboutSection .strand {
+    right: 4px;
+  }
+}
 
-  .kokoiIcon {
-    width: auto;
-    height: 1.5rem;
-    top: 10%;
-    right: 15%;
+/* ---------------- Reduced motion: complete and still ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .stack,
+  .card,
+  .card img,
+  .kokoiIcon,
+  .aboutLogo,
+  .bubble,
+  .chip,
+  .next,
+  .next .bi,
+  .dot {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------------- Photo wipe: a wall-coloured shutter lifts off each card
+   (transform only) while the photo inside counter-scales ---------------- */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wall);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.aboutSection[data-motion] .stack .card::after {
+  transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.aboutSection[data-motion] .stack .card[data-pos="1"]::after { transition-delay: 0.12s; }
+.aboutSection[data-motion] .stack .card[data-pos="2"]::after { transition-delay: 0.24s; }
+.aboutSection[data-motion] .stack:not([data-in]) .card::after {
+  transform: scaleY(1);
+}
+.aboutSection[data-motion] .stack:not([data-in]) .card img {
+  transform: scale(1.3);
+}
+.aboutSection[data-motion] .stack .card img {
+  transition: transform 1.4s var(--ease);
+}
+
+/* ---------------- Auto-running image strip ---------------- */
+.strip {
+  position: relative;
+  z-index: 2;
+  margin: clamp(4rem, 7vw, 6rem) calc(clamp(1rem, 6vw, 6rem) * -1) 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  margin: 0;
+  padding: 0.5rem 0 1.25rem;
+  list-style: none;
+  animation: marquee 48s linear infinite;
+}
+.strip:hover .track,
+.strip:active .track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+.tile {
+  flex: none;
+  width: clamp(150px, 16vw, 220px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 24px 24px 6px 6px;
+  background: var(--fistiki);
+  box-shadow: 0 16px 30px -18px rgba(31, 42, 37, 0.45);
+}
+.tile:nth-child(even) {
+  margin-top: 1.5rem;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.tile:hover img {
+  transform: scale(1.06);
+}
+.aboutSection[data-motion] .strip:not([data-in]) {
+  opacity: 0;
+  transform: translateY(30px);
+}
+@media (max-width: 767.98px) {
+  .strip {
+    margin: 3.5rem -1.25rem 0;
+  }
+  .track {
+    animation-duration: 36s;
+  }
+}
+
+/* reduced motion: the strip becomes a plain swipeable row */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+  .strip {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 0 1rem;
+  }
+  .tile {
+    scroll-snap-align: start;
+  }
+  .tile[data-copy] {
+    display: none;
+  }
+  .card::after {
+    display: none;
   }
 }
