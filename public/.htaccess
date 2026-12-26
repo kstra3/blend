@@ -10,8 +10,8 @@ RewriteRule ^ https://blendstreetespresso.gr%{REQUEST_URI} [L,R=301]
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
 
-# /links -> /links/
-RewriteRule ^links$ /links/ [L,R=301]
+# /links -> /links/ (and the legal pages)
+RewriteRule ^(links|privacy|cookies|terms)$ /$1/ [L,R=301]
 
 # Branded error pages
 ErrorDocument 403 /403.html

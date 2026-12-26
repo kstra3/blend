@@ -62,6 +62,13 @@ function Footer() {
         <p className={styles.footerBottomText}>
           © 2026 Blend Street Espresso. All rights reserved.
         </p>
+        <nav aria-label="Νομικές πληροφορίες">
+          <ul className={styles.legalLinks}>
+            <li><a href="/privacy/">Απόρρητο</a></li>
+            <li><a href="/cookies/">Cookies</a></li>
+            <li><a href="/terms/">Όροι χρήσης</a></li>
+          </ul>
+        </nav>
         <p className={styles.footerBottomText}>
           By{" "}
           <a
