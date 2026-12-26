@@ -433,3 +433,10 @@
   .footer *::before { transition: none !important; animation: none !important; }
   .plant { will-change: auto; }
 }
+
+/* room for the mobile action bar, so nothing at the bottom sits behind it */
+@media (max-width: 767.98px) {
+  .footer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

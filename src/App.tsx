@@ -10,6 +10,7 @@ import Banner from "./components/Banner/Banner";
 import FoliageSprite from "./components/Foliage/FoliageSprite";
 import "./components/Foliage/foliage.css";
 import Consent from "./components/Consent/Consent";
+import ActionBar from "./components/ActionBar/ActionBar";
 import { bindTrackedClicks, initAnalytics } from "./lib/analytics";
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
         <Visit />
       </main>
       <Footer />
+      <ActionBar />
       <Consent />
     </div>
   );

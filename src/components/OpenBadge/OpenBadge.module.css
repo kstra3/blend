@@ -1,0 +1,65 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-family: "Gothic";
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--prasino-deep);
+  background: rgba(189, 202, 188, 0.45);
+  border: 1.5px solid rgba(62, 89, 79, 0.35);
+  animation: badgeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.badge strong {
+  font-weight: 800;
+}
+
+.closed {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(31, 42, 37, 0.25);
+}
+
+.dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: #2f7d5b;
+}
+
+.closed .dot {
+  background: #9a6b4f;
+}
+
+/* soft halo around the dot while open */
+.open .dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #2f7d5b;
+  animation: halo 2.2s ease-out infinite;
+}
+
+@keyframes halo {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes badgeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge,
+  .open .dot::after {
+    animation: none;
+  }
+}
