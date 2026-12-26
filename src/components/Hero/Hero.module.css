@@ -29,3 +29,22 @@
     object-position: center;
   }
 }
+
+/* rises from the hero's lower edge while it scrolls away; at rest it is
+   rolled down (invisible), so no-JS and reduced motion see the full photo */
+.shutter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: calc(100% + 2px);
+  background: var(--bg);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heroImage {
+  transform-origin: 50% 0%;
+}

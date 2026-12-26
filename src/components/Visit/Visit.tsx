@@ -1,11 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Visit.module.css";
 import { useInView } from "../../hooks/useInView";
 import { business } from "../../data/business";
+import { useMotion } from "../../motion/useMotion";
+import { Letters } from "../../motion/Split";
 
 function Visit() {
   const { ref, inView } = useInView<HTMLDivElement>(0.25);
   const [scrolled, setScrolled] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useMotion(sectionRef, ({ q, reveal, magnetic }, c) => {
+    const title = q(`.${styles.visitTitle}`)[0];
+    reveal(title, (tl) =>
+      tl
+        .from(title.querySelectorAll(".split-c"), { yPercent: 115, rotate: 8, duration: 1, ease: "expo.out", stagger: 0.045, clearProps: "transform" })
+        .from(q(`.${styles.visitSubtitle}`), { y: 14, opacity: 0, duration: 0.7, ease: "expo.out", clearProps: "transform,opacity" }, 0.3),
+    );
+
+    // address, hours and phone tick in one after another: the icon pops,
+    // then its lines follow
+    const details = q(`.${styles.visitFooter}`)[0];
+    const items = q(`.${styles.footerItem}`);
+    reveal(details, (tl) => {
+      items.forEach((item, i) => {
+        const icon = item.querySelector(`.${styles.footerIcon}`);
+        const lines = item.querySelectorAll("span");
+        const at = i * 0.16;
+        if (icon) tl.from(icon, { scale: 0, rotate: -30, duration: 0.7, ease: "back.out(2.6)", clearProps: "transform" }, at);
+        tl.from(lines, { y: 14, opacity: 0, duration: 0.6, ease: "expo.out", stagger: 0.06, clearProps: "transform,opacity" }, at + 0.12);
+      });
+    });
+
+    if (c.fine) magnetic(q(`.${styles.scrollTop}`), 0.35, 8);
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -15,9 +43,11 @@ function Visit() {
   }, []);
 
   return (
-    <section className={styles.visitSection} id="visit">
+    <section className={styles.visitSection} id="visit" ref={sectionRef}>
       <div className={styles.titleWrapper}>
-        <h2 className={styles.visitTitle}>VisiT Us</h2>
+        <h2 className={styles.visitTitle} aria-label="VisiT Us">
+          <Letters text="VisiT Us" />
+        </h2>
         <p className={styles.visitSubtitle}>
           [Come for the coffee.
           <br /> Stay for the vibe.]
@@ -38,7 +68,12 @@ function Visit() {
       </div>
 
       <address className={styles.visitFooter}>
-        <a className={styles.footerItem} href={business.mapsUrl} target="_blank" rel="noopener">
+        <a className={styles.footerItem} href={business.mapsUrl}
+          target="_blank"
+          rel="noopener"
+          data-track="directions"
+          data-track-loc="visit"
+        >
           <i className={`bi bi-geo-alt ${styles.footerIcon}`} aria-hidden="true"></i>
           <span>
             {business.street}, {business.city} {business.postalCode}
@@ -54,7 +89,7 @@ function Visit() {
           ))}
         </div>
 
-        <a className={styles.footerItem} href={business.phoneHref}>
+        <a className={styles.footerItem} href={business.phoneHref} data-track="phone" data-track-loc="visit">
           <i className={`bi bi-telephone ${styles.footerIcon}`} aria-hidden="true"></i>
           <span>{business.phoneDisplay}</span>
         </a>

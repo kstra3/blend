@@ -34,7 +34,10 @@
   border-radius: 20px;
   overflow: hidden;
   border: 2.5px solid var(--prasino);
+}
 
+/* hidden only while JS runs, so the prerendered page is complete without it */
+:global(html.js) .mapWrapper {
   opacity: 0;
   transform: translateY(40px);
   transition:
@@ -42,7 +45,7 @@
     transform 0.7s ease;
 }
 
-.visible {
+:global(html.js) .mapWrapper.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -137,7 +140,7 @@ a.footerItem:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .imageWrapper,
-  .mapWrapper {
+  :global(html.js) .mapWrapper {
     transition: none;
     transform: none;
     opacity: 1;

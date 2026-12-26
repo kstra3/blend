@@ -4,15 +4,25 @@
   width: 100%;
   min-height: 100vh;
 
-  background-image: url("../../assets/images/banner-people-1350.webp");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+/* the photo sits on its own layer so the motion layer can zoom and drift it
+   with transforms only; at rest it covers the banner exactly as before */
+.bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../assets/images/banner-people-1350.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.word {
+  display: inline-block;
 }
 
 .overlay {
@@ -45,6 +55,9 @@
 @media (max-width: 767.98px) {
   .banner {
     min-height: 55vh;
+  }
+
+  .bg {
     background-image: url("../../assets/images/banner-people-810.webp");
   }
 

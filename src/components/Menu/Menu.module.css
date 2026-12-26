@@ -51,6 +51,8 @@
   width: auto;
   flex-shrink: 0;
   margin: 0;
+  /* scroll drift from the motion layer (0 when it is not loaded) */
+  translate: 0 var(--dy, 0px);
 }
 
 .menuImage img {

@@ -1,0 +1,18 @@
+/* Motion layer helpers (global). Base values are always the finished state:
+   no-JS, reduced motion and a slow network all show the complete page. */
+
+/* split headings: each word is a mask, letters rise inside it.
+   clip-path (static) instead of overflow, so the inline-block baseline is untouched */
+.split-w {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(-0.12em -0.08em -0.26em -0.08em);
+}
+.split-c {
+  display: inline-block;
+}
+
+/* unmasked word split (lines with glow, where a mask would clip the light) */
+.split-free {
+  display: inline-block;
+}

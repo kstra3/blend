@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import styles from "./Gallery.module.css";
 import coffeeIcon from "../../assets/icons/coffee-icon.webp";
 import cupIcon from "../../assets/icons/koupa-icon.webp";
 import Reveal from "../Reveal/Reveal";
 import { useInView } from "../../hooks/useInView";
+import { useMotion } from "../../motion/useMotion";
 
 import chairs from "../../assets/gallery-images/blend-chair-image-01.webp";
 import coffeemaking1 from "../../assets/gallery-images/blend-coffeemaking-image-01.webp";
@@ -45,7 +46,10 @@ type Phase = "idle" | "next" | "prev";
 const TRACK_POSITION: Record<Phase, number> = { prev: 0, idle: 1, next: 2 };
 const TRANSITION_MS = 600;
 
-function GalleryCarousel() {
+/** Lets the motion layer page the carousel; returns false while a slide is running. */
+type CarouselControl = { step: (direction: "next" | "prev") => boolean };
+
+function GalleryCarousel({ controlRef }: { controlRef?: RefObject<CarouselControl | null> }) {
   const [page, setPage] = useState(0);
   const [phase, setPhase] = useState<Phase>("idle");
   const [noTransition, setNoTransition] = useState(false);
@@ -65,7 +69,7 @@ function GalleryCarousel() {
   const offsetPercent = TRACK_POSITION[phase] * (100 / 3);
 
   const advance = (direction: "next" | "prev") => {
-    if (locked.current) return;
+    if (locked.current) return false;
     locked.current = true;
     setPhase(direction);
     setIconsSwapped((s) => !s);
@@ -84,7 +88,16 @@ function GalleryCarousel() {
         });
       });
     }, TRANSITION_MS);
+    return true;
   };
+
+  useEffect(() => {
+    if (!controlRef) return;
+    controlRef.current = { step: advance };
+    return () => {
+      controlRef.current = null;
+    };
+  });
 
   const goNext = () => advance("next");
   const goPrev = () => advance("prev");
@@ -228,11 +241,60 @@ function MobileGalleryGrid() {
   );
 }
 
+// How many pages the scroll turns while the gallery crosses the screen.
+const SCROLL_STEPS = PAGE_COUNT - 1;
+
 function Gallery() {
+  const ref = useRef<HTMLElement>(null);
+  const control = useRef<CarouselControl | null>(null);
+
+  useMotion(ref, ({ q, scope, scrub, reveal, visible, frame, magnetic }, c) => {
+    const wrap = q(`.${styles.carouselWrapper}`)[0];
+    if (wrap && getComputedStyle(wrap).display !== "none") {
+      // Scroll turns the pages: the section's pass through the viewport is cut
+      // into SCROLL_STEPS bands, and crossing a band slides one page (forward
+      // going down, back going up). The arrows keep working; scroll steps are
+      // relative, so they simply continue from wherever the visitor left it.
+      const state = { p: 0 };
+      scrub(scope, (tl) => tl.to(state, { p: 1, duration: 1 }), {
+        start: ["top", 0.75],
+        end: ["bottom", 0.25],
+        smooth: 0,
+      });
+      const band = () => Math.min(SCROLL_STEPS, Math.floor(state.p * SCROLL_STEPS + 0.0001));
+      let applied = band();
+      let onScreen = false;
+      visible(scope, (on) => (onScreen = on));
+      frame(() => {
+        if (!onScreen) return;
+        const target = band();
+        if (target === applied) return;
+        const dir = target > applied ? "next" : "prev";
+        if (control.current?.step(dir)) applied += dir === "next" ? 1 : -1;
+      });
+
+      // the photos drift a touch against the scroll inside the viewport
+      const viewport = q(`.${styles.carouselViewport}`)[0];
+      if (viewport) scrub(scope, (tl) => tl.fromTo(viewport, { y: 24 }, { y: -24 }), { smooth: 0.3 });
+
+      if (c.fine) magnetic(q(`.${styles.carouselButton}`), 0.4, 10);
+    }
+
+    // phones: tiles rise in as they enter, photos settle inside them
+    q<HTMLElement>(`.${styles.mobileGridItem}`).forEach((tile, i) => {
+      const img = tile.querySelector("img");
+      reveal(tile, (tl) =>
+        tl
+          .from(tile, { y: 40, opacity: 0, duration: 0.8, ease: "expo.out", delay: (i % 2) * 0.08, clearProps: "transform,opacity" })
+          .from(img, { scale: 1.25, duration: 1.2, ease: "expo.out", clearProps: "transform" }, "<"),
+      );
+    });
+  });
+
   return (
-    <section className={styles.gallerySection} aria-label="Φωτογραφίες από το Blend">
-      <Reveal direction="up" threshold={0.3}>
-        <GalleryCarousel />
+    <section className={styles.gallerySection} aria-label="Φωτογραφίες από το Blend" ref={ref}>
+      <Reveal direction="up" threshold={0.12}>
+        <GalleryCarousel controlRef={control} />
       </Reveal>
       <MobileGalleryGrid />
     </section>

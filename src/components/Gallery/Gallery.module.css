@@ -112,11 +112,15 @@
   width: 120px;
   height: auto;
   z-index: 5;
-  opacity: 0;
   transition:
     opacity 0.7s ease-out,
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* hidden only while JS runs (no-JS shows the icons) */
+:global(html.js) .icon:not(.iconVisible) {
+  opacity: 0;
 }
 
 .iconVisible {
