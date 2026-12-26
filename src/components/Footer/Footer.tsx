@@ -63,14 +63,14 @@ function Footer() {
           © 2026 Blend Street Espresso. All rights reserved.
         </p>
         <p className={styles.footerBottomText}>
-          Made by{" "}
+          By{" "}
           <a
-            href="https://mlydesign.gr"
+            href="https://avrionlabs.gr"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.footerCredit}
           >
-            mlydesign.gr
+            avrionlabs.gr
           </a>
         </p>
       </div>
