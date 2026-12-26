@@ -31,3 +31,18 @@ body {
   margin: 0;
   overflow-x: hidden;
 }
+
+/* plant kit tokens (additive; used by src/components/Foliage) */
+:root {
+  --prasino-deep: #2c4239;
+  --glow: #a8dcc4;
+  --led: #ffe8be;
+  --ink: #1f2a25;
+  --wall-rib: #e2e1de;
+  --leaf-lit: #557a69;
+  --leaf-night: #22362e;
+  --planter: #f6f5f2;
+  --awning: #4f7566;
+  --muted: #4f6359;
+  --shadow-ink: rgba(31, 42, 37, 0.16);
+}
