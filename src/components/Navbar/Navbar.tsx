@@ -39,7 +39,7 @@ function Navbar() {
             data-bs-target="#navMenu"
             aria-controls="navMenu"
             aria-expanded="false"
-            aria-label="Toggle navigation"
+            aria-label="Μενού πλοήγησης"
           >
             <span className={styles.bar}></span>
             <span className={styles.bar}></span>
@@ -50,7 +50,7 @@ function Navbar() {
             className={`collapse navbar-collapse ${styles.mobileMenu}`}
             id="navMenu"
           >
-            <ul className={`navbar-nav ${styles.navList} ${styles.mobileMenuInner}`}>
+            <ul lang="en" className={`navbar-nav ${styles.navList} ${styles.mobileMenuInner}`}>
               <li className="nav-item">
                 <a
                   className={`nav-link ${styles.navLink}`}

@@ -60,6 +60,16 @@
   flex-direction: column;
   gap: 5px;
   box-shadow: none !important;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggler:focus-visible,
+.navLink:focus-visible {
+  outline: 2px solid var(--color-green, #2f5d4f);
+  outline-offset: 4px;
 }
 
 .bar {

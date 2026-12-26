@@ -159,6 +159,25 @@ function GalleryCarousel() {
 
 function MobileGalleryGrid() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const isOpen = lightboxIndex !== null;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIndex(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      openerRef.current?.focus();
+    };
+  }, [isOpen]);
 
   return (
     <>
@@ -170,7 +189,10 @@ function MobileGalleryGrid() {
             className={`${styles.mobileGridItem} ${
               (i + 1) % 3 === 0 ? styles.mobileGridItemWide : styles.mobileGridItemNarrow
             }`}
-            onClick={() => setLightboxIndex(i)}
+            onClick={(e) => {
+              openerRef.current = e.currentTarget;
+              setLightboxIndex(i);
+            }}
           >
             <img src={img.src} alt={img.alt} width={900} height={1200} loading="lazy" decoding="async" />
           </button>
@@ -186,6 +208,7 @@ function MobileGalleryGrid() {
           aria-label={images[lightboxIndex].alt}
         >
           <button
+            ref={closeRef}
             type="button"
             className={styles.lightboxClose}
             onClick={() => setLightboxIndex(null)}

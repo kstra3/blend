@@ -11,12 +11,14 @@ function App() {
   return (
     <div className="App">
       <Navbar />
-      <Hero />
-      <Gallery />
-      <About />
-      <Menu />
-      <Banner />
-      <Visit />
+      <main id="main">
+        <Hero />
+        <Gallery />
+        <About />
+        <Menu />
+        <Banner />
+        <Visit />
+      </main>
       <Footer />
     </div>
   );

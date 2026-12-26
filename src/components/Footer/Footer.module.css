@@ -88,13 +88,15 @@
 .footerBottomText {
   font-family: "Gothic";
   font-size: 0.85rem;
-  color: var(--fistiki);
+  color: #c9d4c8;
   margin: 0;
   padding: 0.8rem 3rem 1.5rem;
 }
 
 .footerCredit {
-  color: var(--fistiki);
+  color: #c9d4c8;
+  display: inline-block;
+  padding: 14px 0;
   font-weight: 700;
   text-decoration: underline;
 }

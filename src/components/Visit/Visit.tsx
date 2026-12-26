@@ -63,7 +63,7 @@ function Visit() {
       <a
         href="#home"
         className={`${styles.scrollTop} ${scrolled ? styles.scrollTopVisible : ""}`}
-        aria-label="Back to top"
+        aria-label="Επιστροφή στην κορυφή"
       >
         <i className="bi bi-arrow-up"></i>
       </a>
