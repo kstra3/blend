@@ -29,14 +29,24 @@ function Footer() {
           />
         </div>
 
-        <a
-          href="https://www.instagram.com/blend_street_espresso_/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.footerInsta}
-        >
-          <i className="bi bi-instagram" aria-hidden="true"></i> INSTAGRAM
-        </a>
+        <div className={styles.socialLinks}>
+          <a
+            href="https://www.instagram.com/blend_street_espresso_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footerInsta}
+          >
+            <i className="bi bi-instagram" aria-hidden="true"></i> INSTAGRAM
+          </a>
+          <a
+            href="https://www.tiktok.com/@blend_street_espresso_"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footerInsta}
+          >
+            <i className="bi bi-tiktok" aria-hidden="true"></i> TIKTOK
+          </a>
+        </div>
       </div>
       <div className={styles.footerDivider} />
 

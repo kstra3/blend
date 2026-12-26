@@ -100,12 +100,14 @@ function GalleryCarousel() {
           src={coffeeIcon}
           alt=""
           aria-hidden="true"
+          loading="lazy"
           className={`${styles.icon} ${styles.coffeeIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <img
           src={cupIcon}
           alt=""
           aria-hidden="true"
+          loading="lazy"
           className={`${styles.icon} ${styles.cupIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <div className={styles.carouselViewport}>
@@ -123,6 +125,7 @@ function GalleryCarousel() {
                     className={styles.galleryImage}
                     width={900}
                     height={1200}
+                    loading="lazy"
                     decoding="async"
                   />
                 ))}

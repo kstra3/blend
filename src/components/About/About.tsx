@@ -19,6 +19,9 @@ function About() {
 A place for a quick espresso on the go, a slow morning coffee, or a moment to pause between everything else.
 We keep things simple — quality coffee, a relaxed atmosphere, and a little bit of character in every cup.
 At Blend, coffee is more than a drink. It’s part of the rhythm of the day.`}</p>
+        <p className={styles.aboutText} lang="el">
+          Καφές στο χέρι στη Λαμία, στην Ταϋγέτου 6. Ανοιχτά κάθε μέρα από νωρίς το πρωί.
+        </p>
         <p
           className={`${styles.aboutText} ${styles.aboutFooter}`}
         >{`Brewed for your everyday.`}</p>
