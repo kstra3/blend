@@ -15,7 +15,7 @@
 .bg {
   position: absolute;
   inset: 0;
-  background-image: url("../../assets/images/banner-people-1350.webp");
+  background-image: url("../../assets/images/visitus-1920.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -28,7 +28,7 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(31, 42, 37, 0.45), rgba(31, 42, 37, 0.6));
+  background: linear-gradient(180deg, rgba(31, 42, 37, 0.06), rgba(31, 42, 37, 0.2));
 }
 
 .bannerText {
@@ -52,13 +52,20 @@
     0 0 45px #4a9c78;
 }
 
+/* tablets: two lines, like on desktop, instead of four */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .bannerText {
+    font-size: clamp(2.6rem, 5.4vw, 3.8rem);
+  }
+}
+
 @media (max-width: 767.98px) {
   .banner {
     min-height: 55vh;
   }
 
   .bg {
-    background-image: url("../../assets/images/banner-people-810.webp");
+    background-image: url("../../assets/images/visitus-960.webp");
   }
 
   .bannerText {

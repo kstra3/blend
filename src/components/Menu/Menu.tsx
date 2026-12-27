@@ -9,6 +9,7 @@ import foodMenuFull from "../../assets/images/menu-fagita-full.webp";
 import drinkMenuFull from "../../assets/images/menu-kafedes-full.webp";
 import { coffeeMenu, foodMenu, type MenuSection } from "../../data/business";
 import MenuViewer, { type MenuCard } from "./MenuViewer";
+import { Foliage } from "../Foliage/Foliage";
 
 const CARDS: (MenuCard & { section: MenuSection; className: string; width: number; height: number })[] = [
   {
@@ -138,6 +139,9 @@ function Menu() {
 
   return (
     <section className={styles.menuSection} id="menu" ref={ref}>
+      {/* a kentia leaning in from the right edge, beside the food card */}
+      <Foliage kind="kentia" size={270} i={7} dark tone="front" rotate={-28} sway="slow" className={styles.plant} />
+      <Foliage kind="kentia" size={210} i={3} dark tone="back" rotate={-48} sway="med" className={`${styles.plant} ${styles.plantBack}`} />
       <div className={styles.menuHeader}>
         <h2 className={styles.menuTitle} aria-label="Our Menu" lang="en">
           <Letters text="Our Menu" />

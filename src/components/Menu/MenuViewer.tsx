@@ -14,7 +14,7 @@ export type MenuCard = {
  * Full-screen menu viewer. A native modal <dialog>: the rest of the page is
  * inert while it is open (focus stays inside), Esc closes it, and the page
  * behind does not scroll. The picture sits in a scroll container: it opens
- * fitted to the screen, a tap or the zoom button shows it large enough to
+ * fitted to the screen, a tap on the picture shows it large enough to
  * read and pan, and native pinch-zoom is left on.
  */
 function MenuViewer({
@@ -127,19 +127,6 @@ function MenuViewer({
             <p className={styles.title} id={titleId}>
               {card.name}
             </p>
-            <button
-              type="button"
-              className={styles.barButton}
-              aria-pressed={zoomed}
-              onClick={() => {
-                // enlarge around the top of the card, where the list starts
-                if (!zoomed) pendingFocus.current = { x: 0.5, y: 0.3 };
-                setZoomed((z) => !z);
-              }}
-            >
-              <i className={`bi ${zoomed ? "bi-zoom-out" : "bi-zoom-in"}`} aria-hidden="true"></i>
-              <span>Μεγέθυνση</span>
-            </button>
             <button ref={closeRef} type="button" className={styles.barButton} onClick={close}>
               <i className="bi bi-x-lg" aria-hidden="true"></i>
               <span>Κλείσιμο</span>

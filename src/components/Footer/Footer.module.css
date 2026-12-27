@@ -105,11 +105,14 @@
 
 .logo {
   display: block;
+  margin: 0;
+  padding: 0;
   height: auto;
-  width: clamp(180px, 16vw, 240px);
+  width: clamp(230px, 21vw, 310px);
+  max-width: 100%;
 }
 .tag {
-  margin: 16px 0 0;
+  margin: 10px 0 0;
   font-family: "GothicItalic", "Gothic", sans-serif;
   font-size: 1rem;
   color: var(--fistiki);
@@ -157,21 +160,30 @@
 .hoursRow dd { margin: 0; color: #fffaf0; }
 
 /* ---------- Social pills ---------- */
+/* four equal pills in an even 2 x 2 grid: icon in a fixed slot, label after it */
 .pills {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  max-width: 360px;
+}
+.pillItem {
+  display: flex;
+  min-width: 0;
 }
 .pill {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
+  min-width: 0;
   min-height: 48px;
-  padding: 0 22px 0 18px;
+  padding: 0 16px;
   border-radius: 999px;
   background: var(--fistiki);
   color: var(--prasino-deep);
@@ -197,6 +209,15 @@
 .pill:focus-visible {
   outline: 3px solid var(--led);
   outline-offset: 3px;
+}
+.pill > i {
+  flex: 0 0 1.25em;
+  width: 1.25em;
+  text-align: center;
+  line-height: 1;
+}
+.pill > span {
+  white-space: nowrap;
 }
 .pillLeaf {
   position: absolute;
@@ -402,8 +423,8 @@
 }
 .footer[data-lit] .shelfLine { animation: flicker 0.6s steps(1) 0.15s 1; }
 
-/* ---------- Tablet ---------- */
-@media (max-width: 991.98px) {
+/* ---------- Tablet and small laptop: logo on its own row, then two columns ---------- */
+@media (max-width: 1199.98px) {
   .grid { grid-template-columns: 1fr 1fr; }
   .brand { grid-column: 1 / -1; }
 }

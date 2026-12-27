@@ -10,6 +10,7 @@ const LINE = ["Brewed", "for", "your", "everyday."];
 const SOCIAL = [
   { key: "instagram", label: "Instagram", href: business.instagram, icon: "bi-instagram" },
   { key: "tiktok", label: "TikTok", href: business.tiktok, icon: "bi-tiktok" },
+  { key: "facebook", label: "Facebook", href: business.facebook, icon: "bi-facebook" },
   { key: "wolt", label: "Wolt", href: business.wolt, icon: "bi-bag" },
 ] as const;
 

@@ -22,7 +22,8 @@
 
 .visitWrapper {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   margin: 3rem auto 0;
   padding: 0 2rem;
   max-width: 1200px;
@@ -276,6 +277,17 @@ a.footerItem:focus-visible {
     transition: none;
     transform: none;
     opacity: 1;
+  }
+}
+
+/* tablets: three columns still fit, with less air between them */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .visitFooter {
+    gap: 2.5rem;
+    padding: 4rem 1.5rem 0;
+  }
+  .footerItem {
+    font-size: 1.05rem;
   }
 }
 

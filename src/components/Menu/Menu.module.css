@@ -5,6 +5,26 @@
   border: 1px solid var(--prasino);
   background-color: var(--prasino);
   border-radius: 35rem 35rem 0 0;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* the kentia peeking in from the right edge (Foliage kit); it never sits
+   over the cards: hidden on phones, smaller on tablets */
+.menuSection .plant {
+  right: -84px;
+  bottom: 70px;
+  z-index: 0;
+}
+.menuSection .plantBack {
+  right: -58px;
+  bottom: 60px;
+  opacity: 0.85;
+}
+.menuHeader,
+.menuContent {
+  position: relative;
+  z-index: 1;
 }
 
 .menuHeader {
@@ -99,6 +119,16 @@
     border-radius: 20rem 20rem 0 0;
   }
 
+  .menuSection .plant {
+    --w: 190px !important;
+    right: -60px;
+    bottom: 40px;
+  }
+  .menuSection .plantBack {
+    --w: 150px !important;
+    right: -40px;
+  }
+
   .menuTitle {
     font-size: 4rem;
   }
@@ -121,6 +151,10 @@
 }
 
 @media (max-width: 767.98px) {
+  .menuSection .plant {
+    display: none;
+  }
+
   .menuSection {
     margin-top: 40px;
     padding-top: 30px;

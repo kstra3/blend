@@ -431,6 +431,24 @@
   transition: transform 0.5s var(--ease), opacity 0.9s var(--ease);
 }
 
+/* ---------------- Small laptop / tablet landscape ---------------- */
+/* keep the copy clear of the vine on the right and of the photo peeking from the stack */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .aboutSection {
+    padding-right: 120px;
+  }
+  .grid {
+    gap: 4.5rem;
+  }
+  .stackWrap {
+    width: min(100%, 340px);
+  }
+  /* the front kentia would lie across the first lines of copy here */
+  .aboutSection .leafFront {
+    display: none;
+  }
+}
+
 /* ---------------- Tablet ---------------- */
 @media (max-width: 991.98px) {
   .grid {

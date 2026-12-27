@@ -3,7 +3,6 @@ import blendLogo from "../../assets/logos/logo-dark.png";
 import blendLogoMobile from "../../assets/logos/logo-mobile.png";
 import { Foliage, PothosStrand } from "../Foliage/Foliage";
 import { business } from "../../data/business";
-import { useMotion } from "../../motion/useMotion";
 import { useLeafPhysics } from "./leafPhysics";
 import styles from "./Navbar.module.css";
 
@@ -18,8 +17,6 @@ const SECTIONS = ["home", ...LINKS.map((l) => l.id)];
 const PANEL_ID = "nav-panel";
 const DESKTOP = "(min-width: 992px)";
 
-const woltUrl = (business as { woltUrl?: string; wolt?: string }).woltUrl ?? business.wolt;
-
 /** The little pothos leaf that unfurls at the end of a link's underline. */
 function LeafTick() {
   return (
@@ -29,22 +26,10 @@ function LeafTick() {
   );
 }
 
-function WoltLabel() {
-  return (
-    <>
-      <span className={styles.woltDot} aria-hidden="true" />
-      <span lang="en">Delivery</span>
-      <span className={styles.woltSep} aria-hidden="true">
-        ·
-      </span>
-      <span lang="en">Wolt</span>
-    </>
-  );
-}
-
 function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const togglerRef = useRef<HTMLAnchorElement>(null);
+  const brandRef = useRef<HTMLAnchorElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   const [ready, setReady] = useState(false);
@@ -57,12 +42,82 @@ function Navbar() {
   const openRef = useRef(open);
   openRef.current = open;
 
-  // desktop + fine pointer only: the Wolt pill leans toward the cursor
-  useMotion(headerRef, (api, c) => {
-    if (!c.fine || !c.desktop) return;
-    const pill = headerRef.current?.querySelector<HTMLElement>(`.${styles.woltBar}`);
-    if (pill) api.magnetic([pill], 0.25, 6);
-  });
+  // The logo answers like the footer one: hover or tap gives it a small wave
+  // and rustles the canopy; five quick taps release a burst of pothos leaves.
+  useEffect(() => {
+    const brand = brandRef.current;
+    const host = headerRef.current;
+    if (!brand || !host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let waveTimer = 0;
+    let tapTimer = 0;
+    let taps = 0;
+    const wave = () => {
+      delete brand.dataset.wave;
+      // restart the keyframes on a fresh frame
+      requestAnimationFrame(() => {
+        brand.dataset.wave = "";
+      });
+      window.clearTimeout(waveTimer);
+      waveTimer = window.setTimeout(() => delete brand.dataset.wave, 1000);
+      kick.current(1.4);
+    };
+    const burst = () => {
+      const br = brand.getBoundingClientRect();
+      const hr = host.getBoundingClientRect();
+      const cx = br.left + br.width * 0.3 - hr.left;
+      const cy = br.top + br.height / 2 - hr.top;
+      const count = 10;
+      for (let k = 0; k < count; k++) {
+        const leaf = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        leaf.setAttribute("viewBox", "-28 -4 56 70");
+        leaf.setAttribute("aria-hidden", "true");
+        leaf.classList.add(styles.burstLeaf);
+        leaf.innerHTML = '<use href="#f-pothos"/>';
+        leaf.style.left = `${cx}px`;
+        leaf.style.top = `${cy}px`;
+        host.appendChild(leaf);
+        // fan out downwards and to the right, away from the screen edge
+        const ang = (20 + k * 14) * (Math.PI / 180);
+        const dist = 70 + ((k * 37) % 70);
+        const x = Math.cos(ang) * dist;
+        const y = Math.sin(ang) * dist;
+        const spin = (k % 2 ? 1 : -1) * (140 + ((k * 53) % 180));
+        const anim = leaf.animate(
+          [
+            { transform: "translate(-50%, -50%) scale(0.3) rotate(0deg)", opacity: 0 },
+            { transform: `translate(calc(-50% + ${x * 0.7}px), calc(-50% + ${y * 0.7}px)) scale(1) rotate(${spin * 0.5}deg)`, opacity: 1, offset: 0.35 },
+            { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y + 120}px)) scale(0.85) rotate(${spin}deg)`, opacity: 0 },
+          ],
+          { duration: 1300 + ((k * 71) % 400), easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+        );
+        anim.onfinish = () => leaf.remove();
+      }
+      kick.current(2.2);
+    };
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") wave();
+    };
+    const onDown = () => {
+      wave();
+      taps += 1;
+      window.clearTimeout(tapTimer);
+      tapTimer = window.setTimeout(() => (taps = 0), 1600);
+      if (taps >= 5) {
+        taps = 0;
+        burst();
+      }
+    };
+    brand.addEventListener("pointerenter", onEnter);
+    brand.addEventListener("pointerdown", onDown);
+    return () => {
+      brand.removeEventListener("pointerenter", onEnter);
+      brand.removeEventListener("pointerdown", onDown);
+      window.clearTimeout(waveTimer);
+      window.clearTimeout(tapTimer);
+      delete brand.dataset.wave;
+      host.querySelectorAll(`.${styles.burstLeaf}`).forEach((n) => n.remove());
+    };
+  }, [kick]);
 
   // JS is here: switch from the static (no-JS) header to the fixed, condensing one.
   useEffect(() => {
@@ -233,7 +288,7 @@ function Navbar() {
       </div>
 
       <nav className={styles.bar} aria-label="Κύρια πλοήγηση">
-        <a href="#home" className={styles.brand}>
+        <a href="#home" className={styles.brand} ref={brandRef}>
           <picture>
             <source media="(max-width: 767.98px)" srcSet={blendLogoMobile} />
             <img src={blendLogo} alt="Blend - Street Espresso" className={styles.logo} />
@@ -259,21 +314,6 @@ function Navbar() {
             </li>
           ))}
         </ul>
-
-        {woltUrl && (
-          <a
-            className={`${styles.wolt} ${styles.woltBar}`}
-            href={woltUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track="wolt"
-            data-track-loc="nav"
-            aria-label="Delivery από τη Wolt (ανοίγει σε νέα καρτέλα)"
-            onPointerEnter={rustle(1)}
-          >
-            <WoltLabel />
-          </a>
-        )}
 
         <a
           ref={togglerRef}
@@ -336,20 +376,6 @@ function Navbar() {
         </ul>
 
         <div className={styles.panelFoot} style={{ "--k": LINKS.length } as CSSProperties}>
-          {woltUrl && (
-            <a
-              className={`${styles.wolt} ${styles.woltBig}`}
-              href={woltUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="wolt"
-              data-track-loc="nav"
-              aria-label="Delivery από τη Wolt (ανοίγει σε νέα καρτέλα)"
-              tabIndex={panelTab}
-            >
-              <WoltLabel />
-            </a>
-          )}
           <p className={styles.panelInfo}>
             {business.street}, {business.city}
             <br />

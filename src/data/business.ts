@@ -13,6 +13,7 @@ export const business = {
   mapsUrl: "https://maps.google.com/?cid=10681557245944897703",
   instagram: "https://www.instagram.com/blend_street_espresso_/",
   tiktok: "https://www.tiktok.com/@blend_street_espresso_",
+  facebook: "https://www.facebook.com/profile.php?id=61597867883461",
   wolt: "https://wolt.com/el/grc/lamia/restaurant/blend-street-espresso",
   hours: [
     { label: "Δευτέρα – Σάββατο", time: "05:00 – 21:00" },

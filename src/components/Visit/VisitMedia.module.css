@@ -1,0 +1,103 @@
+/* bento under the map card: the clip and the couch are tall, the two terrace
+   shots stack on the right */
+.media {
+  width: 100%;
+  max-width: 860px;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  grid-auto-rows: clamp(140px, 15vw, 196px);
+  gap: 0.9rem;
+}
+
+.tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2.5px solid var(--prasino);
+  background: var(--fistiki);
+  isolation: isolate;
+}
+
+.clip {
+  grid-row: span 2;
+}
+.couch {
+  grid-row: span 2;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.001);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.couch .img {
+  object-position: 50% 60%;
+}
+.night .img {
+  object-position: 50% 70%;
+}
+
+.tile:hover .img {
+  transform: scale(1.05);
+}
+
+.caption {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 1;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(239, 237, 237, 0.92);
+  color: var(--prasino-deep);
+  font-family: "Gothic", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* tablets: same bento, a little shorter */
+@media (max-width: 991.98px) {
+  .media {
+    grid-auto-rows: clamp(130px, 19vw, 180px);
+  }
+}
+
+/* phones: the clip runs full width, then the couch beside the two terrace shots */
+@media (max-width: 767.98px) {
+  .media {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 128px;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .clip {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+    height: auto;
+  }
+  .tile {
+    border-radius: 14px;
+  }
+  .caption {
+    left: 0.5rem;
+    bottom: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .tile:hover .img {
+    transition: none;
+    transform: none;
+  }
+}

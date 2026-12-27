@@ -76,7 +76,7 @@ export function setConsent(value: "granted" | "denied") {
 /**
  * Sends a GA4 event. Event names used on the site:
  *   click_directions, click_phone, click_menu, click_wolt,
- *   click_instagram, click_tiktok
+ *   click_instagram, click_tiktok, click_facebook
  * Each carries `link_location` (hero, sticky_bar, nav, menu, visit, footer).
  */
 export function track(event: string, params: Record<string, string> = {}) {
