@@ -20,3 +20,4 @@ if (root.hasChildNodes()) {
 } else {
   createRoot(root).render(app);
 }
+import "./lib/offline";

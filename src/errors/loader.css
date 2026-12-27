@@ -1,0 +1,174 @@
+/* =====================================================================
+   Blend loaders: small, branded "wait a moment" indicators. CSS only,
+   no images, no JS. Safe to import anywhere (all classes are prefixed
+   .blend-) and also inlined into maintenance.html by build-pages.mjs.
+
+   1) Steaming cup  (.blend-loader)  for a page, section or image that is loading
+      <span class="blend-loader" role="status" aria-label="Φορτώνει…">
+        <span class="blend-loader__steam"><i></i><i></i><i></i></span>
+        <span class="blend-loader__cup"></span>
+      </span>
+      Size:   style="--bl-size: 64px"   (default 48px)
+      Colour: style="--bl-color: #bdcabc"  (default prasino #3e594f, use fistiki on green)
+
+   2) Hopping beans (.blend-beans)   inline, e.g. inside a button while it works
+      <span class="blend-beans" role="status" aria-label="Φορτώνει…"><i></i><i></i><i></i></span>
+      Inherits font-size and colour (currentColor). Crease colour: --bl-crease.
+
+   3) Page veil (.blend-veil)        full-screen cover until the app is ready
+      <div class="blend-veil" aria-hidden="true">
+        <span class="blend-loader" style="--bl-size:64px">…as in 1…</span>
+      </div>
+      then: document.querySelector(".blend-veil")?.classList.add("is-done")
+      It fades out in 0.35s and stops catching clicks; remove it afterwards
+      if you like (transitionend). Use only for loads that really take time:
+      for normal page loads the View Transition in index.css is enough.
+
+   Reduced motion: no movement; the steam/beans only fade gently.
+   ===================================================================== */
+
+/* ---------- 1. Steaming cup ---------- */
+.blend-loader {
+  --bl-size: 48px;
+  --bl-color: #3e594f;
+  position: relative;
+  display: inline-block;
+  width: var(--bl-size);
+  height: var(--bl-size);
+  color: var(--bl-color);
+  vertical-align: middle;
+}
+
+/* cup body */
+.blend-loader__cup {
+  position: absolute;
+  left: 16%;
+  bottom: 14%;
+  width: 52%;
+  height: 40%;
+  background: currentColor;
+  border-radius: 6% 6% 42% 42% / 6% 6% 60% 60%;
+}
+/* handle */
+.blend-loader__cup::after {
+  content: "";
+  position: absolute;
+  left: 88%;
+  top: 14%;
+  width: 34%;
+  height: 50%;
+  border: calc(var(--bl-size) * 0.065) solid currentColor;
+  border-left: 0;
+  border-radius: 0 50% 50% 0;
+}
+/* saucer */
+.blend-loader__cup::before {
+  content: "";
+  position: absolute;
+  left: -18%;
+  bottom: -22%;
+  width: 136%;
+  height: 14%;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+/* steam wisps */
+.blend-loader__steam {
+  position: absolute;
+  left: 16%;
+  bottom: 56%;
+  width: 52%;
+  height: 42%;
+}
+.blend-loader__steam i {
+  position: absolute;
+  bottom: 0;
+  width: 13%;
+  height: 70%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: bl-steam 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.blend-loader__steam i:nth-child(1) { left: 14%; --bl-drift: -18%; }
+.blend-loader__steam i:nth-child(2) { left: 44%; --bl-drift: 22%; animation-delay: 0.3s; height: 85%; }
+.blend-loader__steam i:nth-child(3) { left: 74%; --bl-drift: -12%; animation-delay: 0.6s; }
+
+@keyframes bl-steam {
+  0%   { opacity: 0;   transform: translate(0, 20%) scaleY(0.5) skewX(0deg); }
+  30%  { opacity: 0.6; }
+  70%  { opacity: 0.35; transform: translate(var(--bl-drift), -35%) scaleY(1) skewX(-10deg); }
+  100% { opacity: 0;   transform: translate(calc(var(--bl-drift) * -0.5), -70%) scaleY(0.8) skewX(8deg); }
+}
+
+/* ---------- 2. Hopping beans ---------- */
+.blend-beans {
+  --bl-crease: #efeded;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.22em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
+.blend-beans i {
+  position: relative;
+  display: block;
+  width: 0.46em;
+  height: 0.62em;
+  background: currentColor;
+  border-radius: 50%;
+  transform: rotate(24deg);
+  animation: bl-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+/* the bean's crease */
+.blend-beans i::after {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 12%;
+  width: 26%;
+  height: 76%;
+  border-left: 0.07em solid var(--bl-crease);
+  border-radius: 50%;
+}
+.blend-beans i:nth-child(2) { animation-delay: 0.15s; }
+.blend-beans i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bl-hop {
+  0%, 60%, 100% { transform: translateY(0) rotate(24deg); }
+  30%           { transform: translateY(-0.4em) rotate(-12deg); }
+}
+
+/* ---------- 3. Page veil ---------- */
+.blend-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #efeded;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.blend-veil.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Reduced motion: fade only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .blend-loader__steam i {
+    animation: bl-fade 2.4s ease-in-out infinite;
+    transform: none;
+  }
+  .blend-beans i { animation: bl-fade 2.4s ease-in-out infinite; }
+  .blend-beans i:nth-child(2) { animation-delay: 0.4s; }
+  .blend-beans i:nth-child(3) { animation-delay: 0.8s; }
+  .blend-veil { transition: none; }
+}
+@keyframes bl-fade {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 0.7; }
+}
