@@ -276,15 +276,16 @@
 }
 
 .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  /* one aligned column: every chip takes the width of the longest one */
+  display: grid;
+  grid-template-columns: max-content;
+  gap: 0.55rem;
   margin: 1.6rem 0 2rem;
   padding: 0;
   list-style: none;
 }
 .chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 0.95rem 0.5rem;

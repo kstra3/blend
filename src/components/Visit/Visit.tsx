@@ -16,6 +16,7 @@ function Visit() {
   const [scrolled, setScrolled] = useState(false);
   // the Google map loads only after the visitor asks for it
   const [showMap, setShowMap] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -71,18 +72,25 @@ function Visit() {
       <div className={styles.visitWrapper} ref={ref}>
         <div className={`${styles.mapWrapper} ${inView ? styles.visible : ""}`}>
           <div className={styles.mapStage}>
-            {showMap ? (
+            {/* the drawn map stays until Google's map has loaded, with a small loader on top */}
+            {!mapReady && <MapArt className={styles.mapArt} pinClass={styles.pin} ringClass={styles.pinRing} />}
+            {showMap && (
               <iframe
                 ref={frameRef}
                 src={MAP_EMBED}
                 style={{ border: 0 }}
                 allowFullScreen
                 referrerPolicy="strict-origin-when-cross-origin"
-                className={styles.mapFrame}
+                className={`${styles.mapFrame} ${mapReady ? styles.mapFrameReady : ""}`}
                 title="Χάρτης: Blend Street Espresso, Ταϋγέτου 6, Λαμία"
+                onLoad={() => setMapReady(true)}
               ></iframe>
-            ) : (
-              <MapArt className={styles.mapArt} pinClass={styles.pin} ringClass={styles.pinRing} />
+            )}
+            {showMap && !mapReady && (
+              <p className={styles.mapLoading} role="status">
+                <span className={styles.mapSpinner} aria-hidden="true"></span>
+                Φορτώνει ο χάρτης…
+              </p>
             )}
           </div>
           <div className={styles.mapBar}>

@@ -794,3 +794,13 @@ mark.ph {
   .progress { display: none; }
   .to-top { transition: none; }
 }
+
+/* same-site page loads cross-fade (matches the home page) */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

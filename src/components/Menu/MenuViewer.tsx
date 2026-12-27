@@ -150,7 +150,12 @@ function MenuViewer({
               height={card.fullHeight}
               decoding="async"
               className={styles.image}
-              style={{ backgroundImage: `url(${card.src})`, ["--natural" as string]: `${card.fullWidth}px` }}
+              style={{
+                backgroundImage: `url(${card.src})`,
+                ["--natural" as string]: `${card.fullWidth}px`,
+                // pairs with the tapped card for the grow-in transition
+                viewTransitionName: zoomed ? undefined : "menu-card",
+              }}
               onClick={toggleAt}
             />
           </div>
