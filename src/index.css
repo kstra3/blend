@@ -36,7 +36,7 @@ body {
 :root {
   --prasino-deep: #2c4239;
   --glow: #a8dcc4;
-  --led: #ffe8be;
+  --led: #ffffff;
   --ink: #1f2a25;
   --wall-rib: #e2e1de;
   --leaf-lit: #557a69;
@@ -63,4 +63,38 @@ body {
 .skip-link:focus {
   top: 1rem;
   outline: 3px solid #ffe8be;
+}
+
+/* ---------------- Transitions between pages and into the menu viewer ----------------
+   Same-site page loads (home, legal pages, /kafes-lamia/) cross-fade with a small
+   rise in browsers that support cross-document View Transitions; the others just
+   navigate. The menu card grows into the full-screen viewer ("menu-card"). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: 0.22s cubic-bezier(0.4, 0, 1, 1) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 0.38s cubic-bezier(0.22, 1, 0.36, 1) both vt-in;
+}
+::view-transition-group(menu-card) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

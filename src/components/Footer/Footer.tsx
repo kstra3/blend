@@ -14,13 +14,17 @@ const SOCIAL = [
   { key: "wolt", label: "Wolt", href: business.wolt, icon: "bi-bag" },
 ] as const;
 
+/** footfalls of the walk-in (one footprint each) and the beans that hop out of the basket */
+const STEPS = [0, 1, 2, 3, 4, 5, 6] as const;
+const BEANS = [0, 1, 2] as const;
+
 type Spring = { el: HTMLElement; gain: number; a: number; v: number; target: number };
 
 /**
  * The night shop footer (DESIGN.md footerShelf): a warm LED shelf that switches
  * on as the footer enters, two pothos strands hanging from it and one monstera.
  * The plants lean away from the pointer and swing on scroll speed; the mascot
- * peeks over the counter and waves on hover or tap.
+ * walks in along the bottom LED line, then idles; it waves on hover or tap.
  *
  * Without JS, or with reduced motion, nothing is hidden: the "armed" state
  * that holds things back is only set here, after hydration.
@@ -308,9 +312,24 @@ function Footer() {
           </div>
         </div>
 
-        <div className={styles.counter}>
-          <div className={styles.peek} data-mascot="" data-egg="" aria-hidden="true">
-            <img src={mascotIcon} alt="" className={styles.mascot} loading="lazy" width={290} height={352} />
+        {/* the mascot walks in along the LED line, leaves soft footprints, then idles */}
+        <div className={styles.counter} aria-hidden="true">
+          {STEPS.map((k) => (
+            <span key={k} className={styles.print} style={{ "--k": k } as CSSProperties} />
+          ))}
+          <div className={styles.walker}>
+            <span className={styles.shadow} />
+            <div className={styles.peek} data-mascot="" data-egg="">
+              <div className={styles.bob}>
+                <img src={mascotIcon} alt="" className={styles.mascot} loading="lazy" width={290} height={352} />
+                {BEANS.map((k) => (
+                  <svg key={k} className={styles.bean} style={{ "--k": k } as CSSProperties} viewBox="0 0 10 14" focusable="false">
+                    <ellipse cx="5" cy="7" rx="4.4" ry="6.2" />
+                    <path d="M5 1.4c-1.6 2.2 1.6 3.4 0 5.6s1.6 3.4 0 5.6" />
+                  </svg>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -321,8 +340,9 @@ function Footer() {
           <span className={styles.bottomLine} />
         </div>
         <p className={styles.small}>© 2026 Blend Street Espresso. All rights reserved.</p>
-        <nav aria-label="Νομικές πληροφορίες">
+        <nav aria-label="Χρήσιμοι σύνδεσμοι">
           <ul className={styles.legal}>
+            <li><a href="/kafes-lamia/">Καφές στη Λαμία</a></li>
             <li><a href="/privacy/">Απόρρητο</a></li>
             <li><a href="/cookies/">Cookies</a></li>
             <li><a href="/terms/">Όροι χρήσης</a></li>

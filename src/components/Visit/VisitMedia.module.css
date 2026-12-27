@@ -4,7 +4,7 @@
   width: 100%;
   max-width: 860px;
   list-style: none;
-  margin: 1.25rem 0 0;
+  margin: 1.25rem auto 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1.7fr 1fr 1fr;
@@ -20,6 +20,22 @@
   border: 2.5px solid var(--prasino);
   background: var(--fistiki);
   isolation: isolate;
+}
+
+/* loading shimmer: sits under the picture, so it shows only until the image
+   or poster has painted over it; runs a few times, then rests */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%) var(--fistiki);
+  background-size: 220% 100%;
+  animation: tileShimmer 1.4s ease-in-out 5;
+}
+@keyframes tileShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
 }
 
 .clip {
@@ -39,6 +55,9 @@
 }
 .couch .img {
   object-position: 50% 60%;
+}
+.day .img {
+  object-position: 50% 72%;
 }
 .night .img {
   object-position: 50% 70%;
@@ -95,6 +114,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tile::before {
+    animation: none;
+  }
   .img,
   .tile:hover .img {
     transition: none;

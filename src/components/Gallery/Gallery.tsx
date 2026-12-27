@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import styles from "./Gallery.module.css";
 import coffeeIcon from "../../assets/icons/coffee-icon.webp";
 import cupIcon from "../../assets/icons/koupa-icon.webp";
@@ -16,72 +16,148 @@ import table from "../../assets/gallery-images/blend-table-image.webp";
 import seating from "../../assets/gallery-images/magazi-mesa.webp";
 import cups from "../../assets/gallery-images/potiria.webp";
 
-const images = [
-  { src: seating, alt: "Το εσωτερικό του Blend Street Espresso στη Λαμία με τραπέζια" },
-  { src: cups, alt: "Ποτήρια καφέ Blend με το λογότυπο" },
-  { src: chairs, alt: "Καρέκλες στον χώρο του Blend" },
-  { src: coffeemaking1, alt: "Barista ετοιμάζει espresso στο Blend" },
-  { src: coffeemaking2, alt: "Παρασκευή καφέ στη μηχανή espresso του Blend" },
-  { src: coffeemaking3, alt: "Σερβίρισμα καφέ στο Blend Street Espresso" },
-  { src: couch2, alt: "Γωνιά με καναπέ στο Blend" },
-  { src: front, alt: "Η πρόσοψη του Blend Street Espresso στην Ταϋγέτου 6, Λαμία" },
-  { src: table, alt: "Τραπέζι με καφέ στο Blend" },
+import GalleryVideo from "./GalleryVideo";
+import vTamp from "../../assets/gallery/gallery-tamp.mp4";
+import vTampSm from "../../assets/gallery/gallery-tamp-sm.mp4";
+import vTampPoster from "../../assets/gallery/gallery-tamp-poster.webp";
+import vWindow from "../../assets/gallery/gallery-window.mp4";
+import vWindowSm from "../../assets/gallery/gallery-window-sm.mp4";
+import vWindowPoster from "../../assets/gallery/gallery-window-poster.webp";
+import vCounter from "../../assets/gallery/gallery-counter.mp4";
+import vCounterSm from "../../assets/gallery/gallery-counter-sm.mp4";
+import vCounterPoster from "../../assets/gallery/gallery-counter-poster.webp";
+import vChair from "../../assets/gallery/gallery-chair.mp4";
+import vChairSm from "../../assets/gallery/gallery-chair-sm.mp4";
+import vChairPoster from "../../assets/gallery/gallery-chair-poster.webp";
+
+type GalleryItem =
+  | { kind: "img"; src: string; alt: string }
+  | { kind: "video"; src: string; srcSm: string; poster: string; label: string };
+
+const photo = (src: string, alt: string): GalleryItem => ({ kind: "img", src, alt });
+
+const P_SEATING = photo(seating, "Το εσωτερικό του Blend Street Espresso στη Λαμία με τραπέζια");
+const P_CUPS = photo(cups, "Ποτήρια καφέ Blend με το λογότυπο");
+const P_CHAIRS = photo(chairs, "Καρέκλες στον χώρο του Blend");
+const P_MAKING1 = photo(coffeemaking1, "Barista ετοιμάζει espresso στο Blend");
+const P_MAKING2 = photo(coffeemaking2, "Παρασκευή καφέ στη μηχανή espresso του Blend");
+const P_MAKING3 = photo(coffeemaking3, "Σερβίρισμα καφέ στο Blend Street Espresso");
+const P_COUCH = photo(couch2, "Γωνιά με καναπέ στο Blend");
+const P_FRONT = photo(front, "Η πρόσοψη του Blend Street Espresso στην Ταϋγέτου 6, Λαμία");
+const P_TABLE = photo(table, "Τραπέζι με καφέ στο Blend");
+
+const V_TAMP: GalleryItem = {
+  kind: "video",
+  src: vTamp,
+  srcSm: vTampSm,
+  poster: vTampPoster,
+  label: "Βίντεο: ο barista πατάει τον καφέ στο φίλτρο της μηχανής espresso",
+};
+const V_WINDOW: GalleryItem = {
+  kind: "video",
+  src: vWindow,
+  srcSm: vWindowSm,
+  poster: vWindowPoster,
+  label: "Βίντεο: η πράσινη τέντα και τα δέντρα από τα τζάμια του Blend",
+};
+const V_COUNTER: GalleryItem = {
+  kind: "video",
+  src: vCounter,
+  srcSm: vCounterSm,
+  poster: vCounterPoster,
+  label: "Βίντεο: από τη βεράντα στον πάγκο με τους μύλους καφέ",
+};
+const V_CHAIR: GalleryItem = {
+  kind: "video",
+  src: vChair,
+  srcSm: vChairSm,
+  poster: vChairPoster,
+  label: "Βίντεο: κοντινό σε πράσινο σκαμπό του Blend",
+};
+
+/** Desktop: four pages of three, one moving clip on every page, never in the same slot twice in a row. */
+const PAGES: GalleryItem[][] = [
+  [P_SEATING, V_TAMP, P_CUPS],
+  [P_MAKING1, P_MAKING2, V_WINDOW],
+  [V_COUNTER, P_MAKING3, P_COUCH],
+  [P_FRONT, V_CHAIR, P_TABLE],
+];
+const PAGE_COUNT = PAGES.length;
+
+/** Phones: every photo and clip; clips sit in the narrow portrait tiles (every third tile is wide). */
+const GRID_ITEMS: GalleryItem[] = [
+  P_SEATING, V_TAMP, P_FRONT,
+  P_CUPS, V_WINDOW, P_MAKING2,
+  P_MAKING1, P_CHAIRS, P_TABLE,
+  V_COUNTER, P_MAKING3, P_COUCH,
+  V_CHAIR,
 ];
 
-const PAGE_SIZE = 3;
-const PAGE_COUNT = images.length / PAGE_SIZE;
+const itemLabel = (item: GalleryItem) => (item.kind === "img" ? item.alt : item.label);
 
-function getPage(page: number) {
-  const p = ((page % PAGE_COUNT) + PAGE_COUNT) % PAGE_COUNT;
-  return images.slice(p * PAGE_SIZE, p * PAGE_SIZE + PAGE_SIZE);
+function GalleryMedia({ item, className, eager = false }: { item: GalleryItem; className?: string; eager?: boolean }) {
+  if (item.kind === "video") {
+    return <GalleryVideo src={item.src} srcSm={item.srcSm} poster={item.poster} className={className} />;
+  }
+  return (
+    <img
+      src={item.src}
+      alt={item.alt}
+      className={className}
+      width={900}
+      height={1200}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      draggable={false}
+    />
+  );
 }
 
-type Phase = "idle" | "next" | "prev";
-const TRACK_POSITION: Record<Phase, number> = { prev: 0, idle: 1, next: 2 };
-const TRANSITION_MS = 600;
+type Direction = "next" | "prev";
+const SLOTS = 3;
+const STAGGER_MS = 110;
+const REVEAL_MS = 1000;
+// last slot starts after two staggers, then the wipe runs its course
+const TRANSITION_MS = REVEAL_MS + STAGGER_MS * (SLOTS - 1) + 40;
 
-/** Lets the motion layer page the carousel; returns false while a slide is running. */
-type CarouselControl = { step: (direction: "next" | "prev") => boolean };
+/** Lets the motion layer page the carousel; returns false while a transition is running. */
+type CarouselControl = { step: (direction: Direction) => boolean };
+
+type CarouselState = { page: number; prev: number | null; dir: Direction; seq: number };
 
 function GalleryCarousel({ controlRef }: { controlRef?: RefObject<CarouselControl | null> }) {
-  const [page, setPage] = useState(0);
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [noTransition, setNoTransition] = useState(false);
+  const [state, setState] = useState<CarouselState>({ page: 0, prev: null, dir: "next", seq: 0 });
   const [iconsSwapped, setIconsSwapped] = useState(false);
-  const advanceTimeout = useRef<number | null>(null);
+  const doneTimeout = useRef<number | null>(null);
   const locked = useRef(false);
 
   useEffect(() => {
     return () => {
-      if (advanceTimeout.current !== null) {
-        window.clearTimeout(advanceTimeout.current);
-      }
+      if (doneTimeout.current !== null) window.clearTimeout(doneTimeout.current);
     };
   }, []);
 
-  const pages = [getPage(page - 1), getPage(page), getPage(page + 1)];
-  const offsetPercent = TRACK_POSITION[phase] * (100 / 3);
-
-  const advance = (direction: "next" | "prev") => {
+  const advance = (direction: Direction) => {
     if (locked.current) return false;
     locked.current = true;
-    setPhase(direction);
-    setIconsSwapped((s) => !s);
+    setState((s) => ({
+      page: direction === "next" ? (s.page + 1) % PAGE_COUNT : (s.page - 1 + PAGE_COUNT) % PAGE_COUNT,
+      prev: s.page,
+      dir: direction,
+      seq: s.seq + 1,
+    }));
+    setIconsSwapped((v) => !v);
 
-    advanceTimeout.current = window.setTimeout(() => {
-      setPage((p) =>
-        direction === "next" ? (p + 1) % PAGE_COUNT : (p - 1 + PAGE_COUNT) % PAGE_COUNT,
-      );
-      setNoTransition(true);
-      setPhase("idle");
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setNoTransition(false);
-          locked.current = false;
-        });
-      });
-    }, TRANSITION_MS);
+    // reduced motion has no animation to wait for
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    doneTimeout.current = window.setTimeout(
+      () => {
+        // drop the outgoing layer (and stop any clip still running in it)
+        setState((s) => ({ ...s, prev: null }));
+        locked.current = false;
+      },
+      reduced ? 60 : TRANSITION_MS,
+    );
     return true;
   };
 
@@ -93,11 +169,12 @@ function GalleryCarousel({ controlRef }: { controlRef?: RefObject<CarouselContro
     };
   });
 
-  const goNext = () => advance("next");
-  const goPrev = () => advance("prev");
+  const { ref: iconRef, inView: iconsInView } = useInView<HTMLImageElement>(0.3);
 
-  const { ref: iconRef, inView: iconsInView } =
-    useInView<HTMLImageElement>(0.3);
+  const { page, prev, dir, seq } = state;
+  const current = PAGES[page];
+  const outgoing = prev !== null ? PAGES[prev] : null;
+  const dirClass = dir === "next" ? styles.dirNext : styles.dirPrev;
 
   return (
     <div className={styles.carouselWrapper}>
@@ -118,35 +195,49 @@ function GalleryCarousel({ controlRef }: { controlRef?: RefObject<CarouselContro
           className={`${styles.icon} ${styles.cupIcon} ${iconsInView ? styles.iconVisible : ""} ${iconsSwapped ? styles.swapped : ""}`}
         />
         <div className={styles.carouselViewport}>
-          <div
-            className={`${styles.track} ${noTransition ? styles.noTransition : ""}`}
-            style={{ transform: `translateX(-${offsetPercent}%)` }}
-          >
-            {pages.map((group, i) => (
-              <div className={styles.pageSlide} key={i}>
-                {group.map((img) => (
-                  <img
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    className={styles.galleryImage}
-                    width={900}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
+          {current.map((item, slot) => {
+            // the wipe sweeps in the travel direction: right to left going forward
+            const order = dir === "next" ? SLOTS - 1 - slot : slot;
+            const delay = { "--d": `${order * STAGGER_MS}ms` } as CSSProperties;
+            const leaving = outgoing?.[slot];
+            return (
+              <div className={styles.slot} key={slot}>
+                {leaving && (
+                  <div
+                    key={`out-${seq}`}
+                    className={`${styles.layer} ${styles.leaving} ${dirClass}`}
+                    style={delay}
+                    aria-hidden="true"
+                  >
+                    <div className={styles.mediaFrame}>
+                      <GalleryMedia item={leaving} className={styles.media} eager />
+                    </div>
+                  </div>
+                )}
+                <div
+                  key={`in-${seq}`}
+                  className={`${styles.layer} ${seq > 0 ? styles.entering : ""} ${dirClass}`}
+                  style={delay}
+                  {...(item.kind === "video" ? { role: "img", "aria-label": item.label } : {})}
+                >
+                  <div className={styles.mediaFrame}>
+                    <GalleryMedia item={item} className={styles.media} eager={seq > 0} />
+                  </div>
+                </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
+        <span className={styles.pageCount} aria-hidden="true">
+          <span>{String(page + 1).padStart(2, "0")}</span> / {String(PAGE_COUNT).padStart(2, "0")}
+        </span>
       </div>
 
       <div className={styles.carouselControls}>
         <button
           type="button"
           className={styles.carouselButton}
-          onClick={goPrev}
+          onClick={() => advance("prev")}
           aria-label="Προηγούμενες φωτογραφίες"
         >
           <i className="bi bi-arrow-left"></i>
@@ -154,7 +245,7 @@ function GalleryCarousel({ controlRef }: { controlRef?: RefObject<CarouselContro
         <button
           type="button"
           className={styles.carouselButton}
-          onClick={goNext}
+          onClick={() => advance("next")}
           aria-label="Επόμενες φωτογραφίες"
         >
           <i className="bi bi-arrow-right"></i>
@@ -189,21 +280,24 @@ function MobileGalleryGrid() {
   return (
     <>
       <div className={styles.mobileGrid}>
-        {images.map((img, i) => (
-          <button
-            key={img.src}
-            type="button"
-            className={`${styles.mobileGridItem} ${
-              (i + 1) % 3 === 0 ? styles.mobileGridItemWide : styles.mobileGridItemNarrow
-            }`}
-            onClick={(e) => {
-              openerRef.current = e.currentTarget;
-              setLightboxIndex(i);
-            }}
-          >
-            <img src={img.src} alt={img.alt} width={900} height={1200} loading="lazy" decoding="async" />
-          </button>
-        ))}
+        {GRID_ITEMS.map((item, i) => {
+          const last = i === GRID_ITEMS.length - 1;
+          const wide = (i + 1) % 3 === 0 || (last && i % 3 === 0);
+          return (
+            <button
+              key={item.src}
+              type="button"
+              className={`${styles.mobileGridItem} ${wide ? styles.mobileGridItemWide : styles.mobileGridItemNarrow}`}
+              aria-label={item.kind === "video" ? item.label : undefined}
+              onClick={(e) => {
+                openerRef.current = e.currentTarget;
+                setLightboxIndex(i);
+              }}
+            >
+              <GalleryMedia item={item} />
+            </button>
+          );
+        })}
       </div>
 
       {lightboxIndex !== null && (
@@ -212,7 +306,7 @@ function MobileGalleryGrid() {
           onClick={() => setLightboxIndex(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={images[lightboxIndex].alt}
+          aria-label={itemLabel(GRID_ITEMS[lightboxIndex])}
         >
           <button
             ref={closeRef}
@@ -223,12 +317,22 @@ function MobileGalleryGrid() {
           >
             <i className="bi bi-x-lg"></i>
           </button>
-          <img
-            src={images[lightboxIndex].src}
-            alt={images[lightboxIndex].alt}
-            className={styles.lightboxImage}
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className={styles.lightboxMedia} onClick={(e) => e.stopPropagation()}>
+            {(() => {
+              const item = GRID_ITEMS[lightboxIndex];
+              return item.kind === "video" ? (
+                <GalleryVideo
+                  src={item.src}
+                  srcSm={item.src}
+                  poster={item.poster}
+                  className={styles.lightboxImage}
+                  priority
+                />
+              ) : (
+                <img src={item.src} alt={item.alt} className={styles.lightboxImage} />
+              );
+            })()}
+          </div>
         </div>
       )}
     </>
@@ -271,12 +375,29 @@ function Gallery() {
       const viewport = q(`.${styles.carouselViewport}`)[0];
       if (viewport) scrub(scope, (tl) => tl.fromTo(viewport, { y: 24 }, { y: -24 }), { smooth: 0.3 });
 
+      // depth: the middle tile travels a little faster than its neighbours, and
+      // inside every tile the picture slides against its frame (a CSS variable,
+      // so it survives the layers being swapped on each page turn)
+      q<HTMLElement>(`.${styles.slot}`).forEach((slot, i) => {
+        const lift = i === 1 ? 22 : 0;
+        scrub(
+          scope,
+          (tl) =>
+            tl.fromTo(
+              slot,
+              { y: lift, "--py": "-5%" },
+              { y: -lift, "--py": "5%", ease: "none" },
+            ),
+          { smooth: 0.4 },
+        );
+      });
+
       if (c.fine) magnetic(q(`.${styles.carouselButton}`), 0.4, 10);
     }
 
     // phones: tiles rise in as they enter, photos settle inside them
     q<HTMLElement>(`.${styles.mobileGridItem}`).forEach((tile, i) => {
-      const img = tile.querySelector("img");
+      const img = tile.querySelector("img, video");
       reveal(tile, (tl) =>
         tl
           .from(tile, { y: 40, opacity: 0, duration: 0.8, ease: "expo.out", delay: (i % 2) * 0.08, clearProps: "transform,opacity" })
@@ -286,7 +407,7 @@ function Gallery() {
   });
 
   return (
-    <section className={styles.gallerySection} aria-label="Φωτογραφίες από το Blend" ref={ref}>
+    <section className={styles.gallerySection} aria-label="Φωτογραφίες και βίντεο από το Blend" ref={ref}>
       <Reveal direction="up" threshold={0.12}>
         <GalleryCarousel controlRef={control} />
       </Reveal>

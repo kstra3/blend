@@ -68,12 +68,52 @@
 }
 
 .mapFrame {
-  animation: mapIn 0.5s ease both;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.mapFrameReady {
+  opacity: 1;
 }
 
-@keyframes mapIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* loader chip while Google's map loads over the drawn one */
+.mapLoading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--prasino-deep, #2a3f36);
+  font-family: "Gothic", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px -14px rgba(31, 42, 37, 0.6);
+  transform: translate(-50%, -50%);
+  animation: mapChip 0.3s ease both;
+}
+.mapSpinner {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  border: 2.5px solid rgba(62, 90, 80, 0.25);
+  border-top-color: var(--prasino, #3e5a50);
+  animation: mapSpin 0.8s linear infinite;
+}
+@keyframes mapSpin {
+  to { transform: rotate(1turn); }
+}
+@keyframes mapChip {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapFrame { transition: none; }
+  .mapLoading { animation: none; }
+  .mapSpinner { animation-duration: 2.4s; }
 }
 
 /* the pin settles once, then the rings keep pulsing */

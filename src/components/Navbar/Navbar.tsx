@@ -3,6 +3,7 @@ import blendLogo from "../../assets/logos/logo-dark.png";
 import blendLogoMobile from "../../assets/logos/logo-mobile.png";
 import { Foliage, PothosStrand } from "../Foliage/Foliage";
 import { business } from "../../data/business";
+import OpenBadge from "../OpenBadge/OpenBadge";
 import { useLeafPhysics } from "./leafPhysics";
 import styles from "./Navbar.module.css";
 
@@ -16,6 +17,59 @@ const LINKS: NavItem[] = [
 const SECTIONS = ["home", ...LINKS.map((l) => l.id)];
 const PANEL_ID = "nav-panel";
 const DESKTOP = "(min-width: 992px)";
+const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  `${business.name}, ${business.street}, ${business.postalCode} ${business.city}`,
+)}`;
+
+/* Small line icons for the menu card (24px grid, stroke = currentColor). */
+const ICONS = {
+  pin: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  bag: "M5.5 8h13l-1 12.5h-11L5.5 8Zm3.5 0V6.5a3 3 0 0 1 6 0V8",
+  phone:
+    "M6.6 3.5h2.7l1.4 4-2 1.3a11 11 0 0 0 6.5 6.5l1.3-2 4 1.4v2.7a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z",
+  arrow: "M7 17 17 7M9 7h8v8",
+};
+function Icon({ d }: { d: string }) {
+  return (
+    <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" focusable="false" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+const SOCIALS = [
+  {
+    key: "instagram",
+    label: "Instagram",
+    href: business.instagram,
+    svg: (
+      <svg className={styles.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" focusable="false" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    key: "tiktok",
+    label: "TikTok",
+    href: business.tiktok,
+    svg: (
+      <svg className={styles.icon} viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+        <path d="M16.6 3h-3.1v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9.4a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.5 4.5 0 0 1-4.4-4.4Z" />
+      </svg>
+    ),
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    href: business.facebook,
+    svg: (
+      <svg className={styles.icon} viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+        <path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z" />
+      </svg>
+    ),
+  },
+];
 
 /** The little pothos leaf that unfurls at the end of a link's underline. */
 function LeafTick() {
@@ -41,6 +95,8 @@ function Navbar() {
   const kick = useLeafPhysics(headerRef);
   const openRef = useRef(open);
   openRef.current = open;
+  // opened with Enter/Space: focus the first link; opened by tap: focus the dialog itself (no ring)
+  const openedByKey = useRef(false);
 
   // The logo answers like the footer one: hover or tap gives it a small wave
   // and rustles the canopy; five quick taps release a burst of pothos leaves.
@@ -193,8 +249,8 @@ function Navbar() {
     html.style.overflow = "hidden";
     setHidden(false);
 
-    const first = panelRef.current?.querySelector<HTMLElement>("a[href]");
-    first?.focus({ preventScroll: true });
+    if (openedByKey.current) panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+    else panelRef.current?.focus({ preventScroll: true });
 
     const focusables = () =>
       Array.from(headerRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []).filter(
@@ -241,6 +297,7 @@ function Navbar() {
     e.preventDefault();
     if (open) closeMenu(false);
     else {
+      openedByKey.current = e.detail === 0;
       setOpen(true);
       kick.current(2.2);
     }
@@ -341,6 +398,7 @@ function Navbar() {
         aria-modal={ready ? true : undefined}
         aria-label="Μενού πλοήγησης"
         aria-hidden={ready && !open ? true : undefined}
+        tabIndex={ready ? -1 : undefined}
       >
         <div className={styles.panelLeaves} aria-hidden="true">
           <span className={`${styles.sweep} ${styles.sweepBack}`}>
@@ -354,6 +412,11 @@ function Navbar() {
           </span>
         </div>
 
+        <p className={styles.panelEyebrow} aria-hidden="true" style={{ "--k": 0 } as CSSProperties}>
+          <span>Street Espresso</span>
+          <span>{business.city}</span>
+        </p>
+
         <ul lang="en" className={styles.panelLinks}>
           {LINKS.map((l, k) => (
             <li key={l.id} style={{ "--k": k } as CSSProperties}>
@@ -366,23 +429,91 @@ function Navbar() {
                 onClick={onPanelLink}
                 tabIndex={panelTab}
               >
-                <span className={styles.panelLabel}>{l.label}</span>
-                <span className={styles.panelSub} lang="el">
-                  {l.el}
+                <span className={styles.panelNum} aria-hidden="true">
+                  {String(k + 1).padStart(2, "0")}
                 </span>
+                <span className={styles.panelText}>
+                  <span className={styles.panelMask}>
+                    <span className={styles.panelLabel}>{l.label}</span>
+                  </span>
+                  <span className={styles.panelSub} lang="el">
+                    {l.el}
+                  </span>
+                </span>
+                <svg className={styles.panelLeaf} viewBox="-28 -4 56 70" focusable="false" aria-hidden="true">
+                  <use href="#f-pothos" />
+                </svg>
               </a>
             </li>
           ))}
         </ul>
 
-        <div className={styles.panelFoot} style={{ "--k": LINKS.length } as CSSProperties}>
-          <p className={styles.panelInfo}>
-            {business.street}, {business.city}
-            <br />
-            <a href={business.phoneHref} tabIndex={panelTab}>
+        <div className={styles.panelCard} lang="el" style={{ "--k": LINKS.length } as CSSProperties}>
+          <div className={styles.cardTop}>
+            <OpenBadge className={styles.cardBadge} />
+            <p className={styles.cardAddr}>
+              {business.street}, {business.city}
+            </p>
+          </div>
+          <dl className={styles.cardHours}>
+            {business.hours.map((h) => (
+              <div key={h.label}>
+                <dt>{h.label}</dt>
+                <dd>{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles.cardActions}>
+            <a
+              className={`${styles.cardBtn} ${styles.cardPrimary}`}
+              href={DIRECTIONS}
+              target="_blank"
+              rel="noopener"
+              data-track="directions"
+              data-track-loc="nav"
+              tabIndex={panelTab}
+            >
+              <Icon d={ICONS.pin} />
+              Οδηγίες
+            </a>
+            <a
+              className={styles.cardBtn}
+              href={business.wolt}
+              target="_blank"
+              rel="noopener"
+              data-track="wolt"
+              data-track-loc="nav"
+              tabIndex={panelTab}
+            >
+              <Icon d={ICONS.bag} />
+              Wolt
+              <Icon d={ICONS.arrow} />
+            </a>
+          </div>
+          <div className={styles.cardRow}>
+            <a className={styles.cardPhone} href={business.phoneHref} data-track="phone" data-track-loc="nav" tabIndex={panelTab}>
+              <Icon d={ICONS.phone} />
               {business.phoneDisplay}
             </a>
-          </p>
+            <ul className={styles.cardSocial}>
+              {SOCIALS.map((s) => (
+                <li key={s.key}>
+                  <a
+                    className={styles.socialBtn}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={s.label}
+                    data-track={s.key}
+                    data-track-loc="nav"
+                    tabIndex={panelTab}
+                  >
+                    {s.svg}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </header>

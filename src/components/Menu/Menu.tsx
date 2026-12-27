@@ -1,4 +1,5 @@
 import { useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import styles from "./Menu.module.css";
 import { useMotion } from "../../motion/useMotion";
 import { Letters } from "../../motion/Split";
@@ -9,7 +10,12 @@ import foodMenuFull from "../../assets/images/menu-fagita-full.webp";
 import drinkMenuFull from "../../assets/images/menu-kafedes-full.webp";
 import { coffeeMenu, foodMenu, type MenuSection } from "../../data/business";
 import MenuViewer, { type MenuCard } from "./MenuViewer";
-import { Foliage } from "../Foliage/Foliage";
+// the shop's own potted snake plant, cut out of a photo of the Blend interior;
+// two aligned layers so the leaves can sway while the pot stays planted
+import plantLeaves from "../../assets/plants/snake-plant-leaves.webp";
+import plantLeavesSm from "../../assets/plants/snake-plant-leaves-sm.webp";
+import plantPot from "../../assets/plants/snake-plant-pot.webp";
+import plantPotSm from "../../assets/plants/snake-plant-pot-sm.webp";
 
 const CARDS: (MenuCard & { section: MenuSection; className: string; width: number; height: number })[] = [
   {
@@ -75,6 +81,40 @@ function Menu() {
   const enhanced = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [open, setOpen] = useState<number | null>(null);
   const lastOpen = useRef(0);
+  // opened with a tap/click: hand focus back quietly (no ring) on close
+  const viaPointer = useRef(false);
+
+  // the tapped card grows into the full-screen viewer (View Transitions where
+  // the browser has them; otherwise the viewer's own fade-in runs)
+  const openCard = (i: number) => {
+    lastOpen.current = i;
+    const img = openers.current[i]?.parentElement?.querySelector("img");
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+    if (!doc.startViewTransition || !img || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(i);
+      return;
+    }
+    img.style.viewTransitionName = "menu-card";
+    const t = doc.startViewTransition(() => {
+      img.style.viewTransitionName = "";
+      flushSync(() => setOpen(i));
+    });
+    t.finished.finally(() => {
+      img.style.viewTransitionName = "";
+    });
+  };
+
+  const restore = () => {
+    const btn = openers.current[lastOpen.current];
+    if (!btn) return;
+    if (viaPointer.current) {
+      btn.dataset.quiet = "";
+      const wake = () => delete btn.dataset.quiet;
+      window.addEventListener("keydown", wake, { once: true });
+      btn.addEventListener("blur", wake, { once: true });
+    }
+    btn.focus({ preventScroll: true });
+  };
 
   useMotion(ref, ({ gsap, q, scope, scrub, reveal, on }, c) => {
     const title = q(`.${styles.menuTitle}`)[0];
@@ -139,9 +179,32 @@ function Menu() {
 
   return (
     <section className={styles.menuSection} id="menu" ref={ref}>
-      {/* a kentia leaning in from the right edge, beside the food card */}
-      <Foliage kind="kentia" size={270} i={7} dark tone="front" rotate={-28} sway="slow" className={styles.plant} />
-      <Foliage kind="kentia" size={210} i={3} dark tone="back" rotate={-48} sway="med" className={`${styles.plant} ${styles.plantBack}`} />
+      {/* a real potted snake plant standing on the floor beside the food card */}
+      <div className={styles.plant} aria-hidden="true">
+        <span className={styles.plantShadow} />
+        <img
+          className={styles.plantLeaves}
+          src={plantLeaves}
+          srcSet={`${plantLeavesSm} 320w, ${plantLeaves} 502w`}
+          sizes="(max-width: 1199.98px) 200px, 290px"
+          width={502}
+          height={760}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          className={styles.plantPot}
+          src={plantPot}
+          srcSet={`${plantPotSm} 320w, ${plantPot} 502w`}
+          sizes="(max-width: 1199.98px) 200px, 290px"
+          width={502}
+          height={760}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className={styles.menuHeader}>
         <h2 className={styles.menuTitle} aria-label="Our Menu" lang="en">
           <Letters text="Our Menu" />
@@ -170,9 +233,16 @@ function Menu() {
                 aria-haspopup="dialog"
                 onPointerEnter={() => preload(card.full)}
                 onFocus={() => preload(card.full)}
-                onClick={() => {
-                  lastOpen.current = i;
-                  setOpen(i);
+                onPointerDown={() => {
+                  viaPointer.current = true;
+                }}
+                onKeyDown={() => {
+                  viaPointer.current = false;
+                }}
+                onClick={(e) => {
+                  // a click with no pointer down (Enter/Space) is a keyboard open
+                  if (e.detail === 0) viaPointer.current = false;
+                  openCard(i);
                 }}
               />
             )}
@@ -184,7 +254,7 @@ function Menu() {
         <MenuViewer
           card={open === null ? null : CARDS[open]}
           onClose={() => setOpen(null)}
-          restoreFocus={() => openers.current[lastOpen.current]?.focus({ preventScroll: true })}
+          restoreFocus={restore}
         />
       )}
     </section>

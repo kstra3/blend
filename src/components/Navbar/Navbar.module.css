@@ -11,7 +11,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sage: var(--prasino, #3e594f);
   --warm: var(--planter, #f6f5f2);
-  --amber: var(--led, #ffe8be);
+  --amber: var(--fistiki, #c3d0c2);
 
   position: absolute; /* no JS: sits over the hero exactly like the live site */
   top: 0;
@@ -257,9 +257,7 @@
 /* ---------- focus: sage ring with an amber halo ---------- */
 .brand:focus-visible,
 .link:focus-visible,
-.toggler:focus-visible,
-.panelLink:focus-visible,
-.panelInfo a:focus-visible {
+.toggler:focus-visible {
   outline: 2px solid var(--sage);
   outline-offset: 4px;
   box-shadow: 0 0 0 7px var(--amber);
@@ -367,12 +365,11 @@
   .panel {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     position: fixed;
     inset: 0;
     z-index: 2;
     height: 100dvh;
-    padding: 104px 1.5rem 2rem;
+    padding: 92px 1.25rem max(1.25rem, env(safe-area-inset-bottom));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -441,102 +438,430 @@
     transform: none;
   }
 
-  .panelLinks {
+  /* the dialog itself takes focus when opened by tap: no ring */
+  .panel:focus {
+    outline: none;
+  }
+
+  .panelEyebrow,
+  .panelLinks,
+  .panelCard {
     position: relative;
     z-index: 1;
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  /* small eyebrow: brand · city */
+  .panelEyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.4rem;
+    font-family: "Gothic", system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted, #4f6359);
+    opacity: 0;
+    transition: opacity 0.4s ease 0.08s;
+  }
+  .panelEyebrow span + span::before {
+    content: "·";
+    margin-right: 0.6rem;
+  }
+
+  .panelLinks {
     margin: 0;
     padding: 0;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
   }
-  .panelLinks li,
-  .panelFoot {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.4s ease,
-      transform 0.6s var(--ease);
-    transition-delay: calc(0.1s + var(--k, 0) * 0.07s);
+  .panelLinks li {
+    position: relative;
   }
-  .header[data-open] .panelLinks li,
-  .header[data-open] .panelFoot,
-  .header:not([data-ready]) .panel:target .panelLinks li,
-  .header:not([data-ready]) .panel:target .panelFoot {
-    opacity: 1;
-    transform: none;
+  /* hairline under each row that draws from the left */
+  .panelLinks li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: rgba(62, 89, 79, 0.18);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.8s var(--ease);
+    transition-delay: calc(0.12s + var(--k, 0) * 0.08s);
   }
 
   .panelLink {
+    --label-size: clamp(2.1rem, 10.5vw, 2.9rem);
     position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    min-height: 64px;
-    justify-content: center;
-    padding: 0.35rem 0;
+    display: grid;
+    grid-template-columns: 2.6rem auto 1fr;
+    align-items: center;
+    column-gap: 0.3rem;
+    min-height: 72px;
+    padding: 0.6rem 0.25rem 0.6rem 0;
     color: var(--sage);
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
   }
   .panelLink:hover,
   .panelLink:focus {
     color: var(--sage);
   }
+
+  /* 01 / 02 / 03; becomes a filled pill for the section you are in */
+  .panelNum {
+    justify-self: start;
+    align-self: start;
+    margin-top: 0.95rem;
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    font-family: "Gothic", system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted, #4f6359);
+    border: 1px solid rgba(62, 89, 79, 0.28);
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s var(--ease),
+      background-color 0.3s ease,
+      color 0.3s ease;
+    transition-delay: calc(0.18s + var(--k, 0) * 0.08s);
+  }
+  .panelLink[aria-current] .panelNum {
+    color: #fff;
+    background: var(--prasino-deep, #2c4239);
+    border-color: var(--prasino-deep, #2c4239);
+  }
+
+  .panelText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  /* line reveal: the label rises out of its own mask */
+  .panelMask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
   .panelLabel {
     position: relative;
+    display: inline-block;
     font-family: "Network", sans-serif;
-    font-size: clamp(2.2rem, 11vw, 3rem);
-    line-height: 1;
+    font-size: var(--label-size);
+    line-height: 1.02;
+    transform: translateY(115%);
+    transition: transform 0.9s var(--ease);
+    transition-delay: calc(0.1s + var(--k, 0) * 0.08s);
   }
   .panelLabel::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -4px;
+    bottom: 0.02em;
     height: 2px;
+    border-radius: 2px;
     background: var(--sage);
     transform: scaleX(0);
     transform-origin: 0 50%;
     transition: transform 0.45s var(--ease);
   }
   .panelLink[aria-current] .panelLabel::after,
-  .panelLink:active .panelLabel::after {
+  .panelLink:active .panelLabel::after,
+  .panelLink:focus-visible .panelLabel::after {
     transform: scaleX(1);
   }
   .panelSub {
-    margin-top: 0.4rem;
+    margin-top: 0.3rem;
     font-family: "Gothic", system-ui, sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--muted, #4f6359);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    transition-delay: calc(0.32s + var(--k, 0) * 0.08s);
   }
 
-  .panelFoot {
-    position: relative;
-    z-index: 1;
+  /* a pothos leaf marks the active row */
+  .panelLeaf {
+    justify-self: start;
+    align-self: start;
+    width: 18px;
+    height: 23px;
+    /* stem base sits at the tip of the label's underline */
+    margin: calc(var(--label-size) * 1.02 - 2px) 0 0 0.1rem;
+    color: var(--leaf-lit, #557a69);
+    overflow: visible;
+    transform-origin: 50% 6%;
+    transform: rotate(-150deg) scale(0);
+    opacity: 0;
+    transition:
+      transform 0.55s var(--ease),
+      opacity 0.25s ease;
+  }
+  .panelLink[aria-current] .panelLeaf {
+    transform: rotate(-115deg) scale(1);
+    opacity: 1;
+  }
+
+  /* ---------- the visit card ---------- */
+  .panelCard {
+    margin-top: auto;
+    padding: 1rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    max-width: 62%;
-    margin-top: 2rem;
-  }
-  .panelInfo {
-    margin: 0;
+    gap: 0.85rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.74);
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+    border: 1px solid rgba(62, 89, 79, 0.14);
+    box-shadow: 0 18px 40px -26px rgba(31, 42, 37, 0.45);
     font-family: "Gothic", system-ui, sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.8s var(--ease);
+    transition-delay: 0.34s;
+  }
+  /* keeps a gap above the card when the screen is short and the panel scrolls */
+  .panelLinks {
+    margin-bottom: 1.5rem;
+  }
+  .cardTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    min-height: 34px;
+  }
+  .cardBadge {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.7rem;
+  }
+  .cardAddr {
+    margin: 0;
+    font-size: 0.88rem;
     color: var(--muted, #4f6359);
   }
-  .panelInfo a {
+  .cardHours {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted, #4f6359);
+  }
+  .cardHours div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .cardHours div::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    border-bottom: 1px dotted rgba(62, 89, 79, 0.3);
+  }
+  .cardHours dt {
+    order: 0;
+  }
+  .cardHours dd {
+    order: 2;
+    margin: 0;
+    font-weight: 700;
+    color: var(--prasino-deep, #2c4239);
+    font-variant-numeric: tabular-nums;
+  }
+  .cardActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .cardBtn {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    color: var(--sage);
-    font-weight: 600;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 50px;
+    padding: 0 0.9rem;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--prasino-deep, #2c4239);
     text-decoration: none;
-    border-radius: 6px;
+    background: #fff;
+    border: 1.5px solid rgba(62, 89, 79, 0.35);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.25s ease;
+  }
+  .cardBtn:hover,
+  .cardBtn:focus {
+    color: var(--prasino-deep, #2c4239);
+  }
+  .cardBtn:active,
+  .cardPhone:active,
+  .socialBtn:active {
+    transform: scale(0.96);
+  }
+  .cardPrimary,
+  .cardPrimary:hover,
+  .cardPrimary:focus {
+    color: #fff;
+    background: var(--prasino-deep, #2c4239);
+    border-color: var(--prasino-deep, #2c4239);
+  }
+  .cardBtn .icon:last-child:not(:first-child) {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6;
+  }
+  .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    display: block;
+  }
+  .cardRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(62, 89, 79, 0.22);
+  }
+  .cardPhone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sage);
+    text-decoration: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .cardPhone:hover,
+  .cardPhone:focus {
+    color: var(--sage);
+  }
+  .cardSocial {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .socialBtn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--prasino-deep, #2c4239);
+    background: rgba(189, 202, 188, 0.4);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.25s ease;
+  }
+  .socialBtn:hover,
+  .socialBtn:focus {
+    color: var(--prasino-deep, #2c4239);
+    background: rgba(189, 202, 188, 0.7);
+  }
+
+  /* brand focus ring: dark green outline with an offset, keyboard only */
+  .panelLink:focus-visible,
+  .cardBtn:focus-visible,
+  .cardPhone:focus-visible,
+  .socialBtn:focus-visible {
+    outline: 2px solid var(--prasino-deep, #2c4239);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+  .cardPrimary:focus-visible {
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+
+  /* ---------- open state ---------- */
+  .header[data-open] .panelEyebrow,
+  .header:not([data-ready]) .panel:target .panelEyebrow,
+  .header[data-open] .panelNum,
+  .header:not([data-ready]) .panel:target .panelNum,
+  .header[data-open] .panelSub,
+  .header:not([data-ready]) .panel:target .panelSub,
+  .header[data-open] .panelCard,
+  .header:not([data-ready]) .panel:target .panelCard {
+    opacity: 1;
+    transform: none;
+  }
+  .header[data-open] .panelLabel,
+  .header:not([data-ready]) .panel:target .panelLabel,
+  .header[data-open] .panelLinks li::after,
+  .header:not([data-ready]) .panel:target .panelLinks li::after {
+    transform: none;
+  }
+  /* closing: everything leaves together, no stagger */
+  .header[data-ready]:not([data-open]) .panel *,
+  .header[data-ready]:not([data-open]) .panel *::after {
+    transition-delay: 0s;
+  }
+}
+
+/* tablets: a bit more presence */
+@media (min-width: 600px) and (max-width: 991.98px) and (min-height: 800px) {
+  .panelLink {
+    --label-size: 3.6rem;
+    min-height: 92px;
+  }
+  .panelSub {
+    font-size: 1rem;
+  }
+}
+
+/* shorter phones: the hours are already in the badge, drop the table */
+@media (max-width: 991.98px) and (max-height: 799.98px) {
+  .cardHours {
+    display: none;
+  }
+}
+
+/* short phones (e.g. 360x640): tighten the rows */
+@media (max-width: 991.98px) and (max-height: 700px) {
+  .panelLink {
+    min-height: 60px;
+    padding-block: 0.35rem;
+  }
+  .panelLink {
+    --label-size: clamp(1.9rem, 9vw, 2.4rem);
+  }
+  .panelSub {
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
   }
 }
 
