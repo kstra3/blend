@@ -59,7 +59,7 @@ function Visit() {
   return (
     <section className={styles.visitSection} id="visit" ref={sectionRef}>
       <div className={styles.titleWrapper}>
-        <h2 className={styles.visitTitle} aria-label="VisiT Us">
+        <h2 className={styles.visitTitle} aria-label="Visit Us" lang="en">
           <Letters text="VisiT Us" />
         </h2>
         <p className={styles.visitSubtitle}>

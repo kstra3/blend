@@ -8,11 +8,6 @@ import bench900 from "../../assets/images/about-bench-900.webp";
 import bench600 from "../../assets/images/about-bench-600.webp";
 import selfService from "../../assets/images/about-selfservice-640.webp";
 import takeaway from "../../assets/images/about-takeaway-600.webp";
-import stripChair from "../../assets/images/about-strip-chair-01.webp";
-import stripCups from "../../assets/images/about-strip-cups-01.webp";
-import stripTable from "../../assets/images/about-strip-table.webp";
-import stripCouch from "../../assets/images/about-strip-couch-02.webp";
-import stripBar from "../../assets/images/about-strip-coffeemaking-03.webp";
 
 /* ------------------------------------------------------------------ */
 /* Content (the story text is unchanged; it is only split into lines)  */
@@ -53,14 +48,6 @@ const PHOTOS: Photo[] = [
   },
 ];
 
-// The auto-running strip under the story (runs on its own, no tap needed).
-const STRIP: { src: string; alt: string }[] = [
-  { src: stripChair, alt: "Καφές Blend σε ποτήρι στο χέρι πάνω σε πράσινη καρέκλα της βεράντας" },
-  { src: stripCups, alt: "Στοίβες από πράσινα ποτήρια Blend κάτω από τον φωτισμένο ραβδωτό τοίχο" },
-  { src: stripTable, alt: "Κίτρινο τραπέζι με καφέ Blend και νερό στη βεράντα" },
-  { src: stripCouch, alt: "Πράσινος καναπές και καρέκλες μπροστά στον ραβδωτό τοίχο με το LED" },
-  { src: stripBar, alt: "Καφές σερβίρεται σε πράσινα ποτήρια Blend στον πάγκο" },
-];
 
 // Fact chips. Checked against src/data/business.ts (hours, address) and the
 // coffee menu there (every coffee starts at 2,00 €).
@@ -262,7 +249,7 @@ function About() {
         {/* ---------- Story ---------- */}
         <div className={styles.copy}>
           <div className={styles.aboutHeader}>
-            <h2 className={styles.aboutTitle} id="about-title" aria-label="Our Story" data-rv>
+            <h2 className={styles.aboutTitle} id="about-title" aria-label="Our Story" lang="en" data-rv>
               <span aria-hidden="true">
                 {"Our Story".split(" ").map((w, wi) => (
                   <Fragment key={wi}>
@@ -333,18 +320,6 @@ function About() {
         </div>
       </div>
 
-      {/* ---------- Auto-running image strip ---------- */}
-      <div className={styles.strip} data-rv>
-        <ul className={styles.track}>
-          {[0, 1].map((copy) =>
-            STRIP.map((ph, k) => (
-              <li key={`${copy}-${k}`} className={styles.tile} aria-hidden={copy === 1 ? true : undefined} data-copy={copy || undefined}>
-                <img src={ph.src} alt={copy === 1 ? "" : ph.alt} width={360} height={480} loading="lazy" decoding="async" />
-              </li>
-            )),
-          )}
-        </ul>
-      </div>
     </section>
   );
 }

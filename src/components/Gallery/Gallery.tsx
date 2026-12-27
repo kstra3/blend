@@ -10,26 +10,20 @@ import chairs from "../../assets/gallery-images/blend-chair-image-01.webp";
 import coffeemaking1 from "../../assets/gallery-images/blend-coffeemaking-image-01.webp";
 import coffeemaking2 from "../../assets/gallery-images/blend-coffeemaking-image-02.webp";
 import coffeemaking3 from "../../assets/gallery-images/blend-coffeemaking-image-03.webp";
-import couch1 from "../../assets/gallery-images/blend-couch-image-01.webp";
 import couch2 from "../../assets/gallery-images/blend-couch-image-02.webp";
-import cupsClose from "../../assets/gallery-images/blend-cups-image-01.webp";
 import front from "../../assets/gallery-images/blend-front-image.webp";
 import table from "../../assets/gallery-images/blend-table-image.webp";
 import seating from "../../assets/gallery-images/magazi-mesa.webp";
-import counter from "../../assets/gallery-images/pagkoi.webp";
 import cups from "../../assets/gallery-images/potiria.webp";
 
 const images = [
   { src: seating, alt: "Το εσωτερικό του Blend Street Espresso στη Λαμία με τραπέζια" },
   { src: cups, alt: "Ποτήρια καφέ Blend με το λογότυπο" },
-  { src: counter, alt: "Ο πάγκος του Blend όπου ετοιμάζεται ο καφές" },
   { src: chairs, alt: "Καρέκλες στον χώρο του Blend" },
   { src: coffeemaking1, alt: "Barista ετοιμάζει espresso στο Blend" },
   { src: coffeemaking2, alt: "Παρασκευή καφέ στη μηχανή espresso του Blend" },
   { src: coffeemaking3, alt: "Σερβίρισμα καφέ στο Blend Street Espresso" },
-  { src: couch1, alt: "Καναπές για καθιστικό στο Blend" },
-  { src: couch2, alt: "Γωνιά με καναπέ και φυτά στο Blend" },
-  { src: cupsClose, alt: "Κοντινό σε ποτήρια καφέ Blend" },
+  { src: couch2, alt: "Γωνιά με καναπέ στο Blend" },
   { src: front, alt: "Η πρόσοψη του Blend Street Espresso στην Ταϋγέτου 6, Λαμία" },
   { src: table, alt: "Τραπέζι με καφέ στο Blend" },
 ];

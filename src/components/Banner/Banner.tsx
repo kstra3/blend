@@ -39,7 +39,7 @@ function Banner() {
     <section className={styles.banner} aria-label="Blend Street Espresso" ref={ref}>
       <div className={styles.bg} aria-hidden="true"></div>
       <div className={styles.overlay} aria-hidden="true"></div>
-      <h2 className={styles.bannerText} aria-label={LINE}>
+      <h2 className={styles.bannerText} aria-label={LINE} lang="en">
         <span aria-hidden="true">
           {LINE_1.map((w, i) => (
             <Fragment key={w}>

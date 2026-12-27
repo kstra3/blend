@@ -88,7 +88,7 @@ function Menu() {
   return (
     <section className={styles.menuSection} id="menu" ref={ref}>
       <div className={styles.menuHeader}>
-        <h2 className={styles.menuTitle} aria-label="Our Menu">
+        <h2 className={styles.menuTitle} aria-label="Our Menu" lang="en">
           <Letters text="Our Menu" />
         </h2>
         <p className={styles.menuSubtitle}>[Grab. Sip. Go]</p>

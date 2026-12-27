@@ -22,6 +22,7 @@ function App() {
   return (
     <div className="App">
       <FoliageSprite />
+      <a className="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
       <Navbar />
       <main id="main">
         <Hero />
