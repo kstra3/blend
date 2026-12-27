@@ -37,6 +37,7 @@ export default defineConfig({
         privacy: resolve(__dirname, 'privacy/index.html'),
         cookies: resolve(__dirname, 'cookies/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
+        kafesLamia: resolve(__dirname, 'kafes-lamia/index.html'),
         notFound: resolve(__dirname, '404.html'),
         forbidden: resolve(__dirname, '403.html'),
         serverError: resolve(__dirname, '500.html'),
