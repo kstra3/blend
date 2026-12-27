@@ -1,0 +1,140 @@
+/* Full-screen menu viewer (native modal dialog, top layer) */
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #141a17;
+  color: var(--fistiki);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: viewerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewer::backdrop {
+  background: rgba(20, 26, 23, 0.6);
+}
+
+@keyframes viewerIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.6rem 1.1rem;
+}
+
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: "Gothic", sans-serif;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--fistiki);
+  font-family: "Gothic", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.barButton:hover,
+.barButton[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.barButton:focus-visible,
+.scroller:focus-visible {
+  outline: 3px solid var(--fistiki);
+  outline-offset: 2px;
+}
+
+/* the picture's own scroll area: fitted at first, pans when enlarged.
+   Native pinch-zoom stays available on touch screens. */
+.scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem 1rem max(1rem, env(safe-area-inset-bottom));
+}
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  /* the screen minus the bar and the scroller's padding */
+  max-height: calc(100dvh - 5.5rem);
+  background-size: 100% 100%;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+/* enlarged: wide enough to read on a phone, natural size on large screens */
+.isZoomed {
+  display: block;
+}
+
+.isZoomed .image {
+  width: min(var(--natural, 1900px), max(220%, 720px));
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+/* phones: the name stays as the dialog's label, the bar keeps to the buttons */
+@media (max-width: 479.98px) {
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bar {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open] {
+    animation: none;
+  }
+}

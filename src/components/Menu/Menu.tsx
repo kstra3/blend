@@ -1,10 +1,53 @@
-import { useRef } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import styles from "./Menu.module.css";
 import { useMotion } from "../../motion/useMotion";
 import { Letters } from "../../motion/Split";
 import foodMenuImg from "../../assets/images/menu-fagita.webp";
 import drinkMenuImg from "../../assets/images/menu-kafedes.webp";
+// full-resolution artwork for the full-screen viewer, fetched only on demand
+import foodMenuFull from "../../assets/images/menu-fagita-full.webp";
+import drinkMenuFull from "../../assets/images/menu-kafedes-full.webp";
 import { coffeeMenu, foodMenu, type MenuSection } from "../../data/business";
+import MenuViewer, { type MenuCard } from "./MenuViewer";
+
+const CARDS: (MenuCard & { section: MenuSection; className: string; width: number; height: number })[] = [
+  {
+    src: drinkMenuImg,
+    full: drinkMenuFull,
+    width: 1200,
+    height: 1681,
+    fullWidth: 1875,
+    fullHeight: 2627,
+    alt: "Μενού καφέδων Blend: espresso, freddo, cappuccino, americano και filter από 2 €",
+    name: "Μενού καφέδων",
+    section: coffeeMenu,
+    className: styles.drinkMenu,
+  },
+  {
+    src: foodMenuImg,
+    full: foodMenuFull,
+    width: 1200,
+    height: 1562,
+    fullWidth: 2026,
+    fullHeight: 2637,
+    alt: "Μενού φαγητού Blend: μπαγκέτες, τορτίγιες, κρουασάν, κουλούρι και μάφινς",
+    name: "Μενού φαγητού",
+    section: foodMenu,
+    className: styles.foodMenu,
+  },
+];
+
+// false while prerendering and hydrating, true once the page runs on the client
+const noSubscribe = () => () => {};
+
+const preloaded = new Set<string>();
+function preload(src: string) {
+  if (preloaded.has(src)) return;
+  preloaded.add(src);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = src;
+}
 
 // The menus are designed images. The same items are listed as text for
 // search engines, AI assistants and screen readers (from src/data/business.ts).
@@ -25,6 +68,12 @@ function MenuText({ section }: { section: MenuSection }) {
 
 function Menu() {
   const ref = useRef<HTMLElement>(null);
+  const openers = useRef<(HTMLButtonElement | null)[]>([]);
+  // the tap-to-enlarge buttons exist only once React runs, so without JS
+  // the cards stay plain images (the text list is there either way)
+  const enhanced = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const [open, setOpen] = useState<number | null>(null);
+  const lastOpen = useRef(0);
 
   useMotion(ref, ({ gsap, q, scope, scrub, reveal, on }, c) => {
     const title = q(`.${styles.menuTitle}`)[0];
@@ -60,22 +109,24 @@ function Menu() {
     if (c.fine) {
       // hover: the card lifts toward the pointer and tilts like a paper menu in the hand.
       // translate/rotate live on the image, the figure's own transform is untouched.
+      // The pointer is read on the figure, which also holds the full-screen button.
       [drink, food].forEach((img) => {
+        const fig = img.parentElement ?? img;
         gsap.set(img, { transformPerspective: 900 });
         const rx = gsap.quickTo(img, "rotationX", { duration: 0.6, ease: "power3.out" });
         const ry = gsap.quickTo(img, "rotationY", { duration: 0.6, ease: "power3.out" });
         const lift = gsap.quickTo(img, "y", { duration: 0.6, ease: "power3.out" });
         let rect: DOMRect | null = null;
-        on(img, "pointerenter", () => {
+        on(fig, "pointerenter", () => {
           rect = img.getBoundingClientRect();
           lift(-14);
         });
-        on(img, "pointermove", (e) => {
+        on(fig, "pointermove", (e) => {
           if (!rect) return;
           ry(((e.clientX - rect.left) / rect.width - 0.5) * 9);
           rx(((e.clientY - rect.top) / rect.height - 0.5) * -7);
         });
-        on(img, "pointerleave", () => {
+        on(fig, "pointerleave", () => {
           rect = null;
           rx(0);
           ry(0);
@@ -94,29 +145,44 @@ function Menu() {
         <p className={styles.menuSubtitle}>[Grab. Sip. Go]</p>
       </div>
       <div className={styles.menuContent}>
-        <figure className={`${styles.menuImage} ${styles.drinkMenu}`}>
-          <img
-            src={drinkMenuImg}
-            alt="Μενού καφέδων Blend: espresso, freddo, cappuccino, americano και filter από 2 €"
-            width={1200}
-            height={1681}
-            loading="lazy"
-            decoding="async"
-          />
-          <MenuText section={coffeeMenu} />
-        </figure>
-        <figure className={`${styles.menuImage} ${styles.foodMenu}`}>
-          <img
-            src={foodMenuImg}
-            alt="Μενού φαγητού Blend: μπαγκέτες, τορτίγιες, κρουασάν, κουλούρι και μάφινς"
-            width={1200}
-            height={1562}
-            loading="lazy"
-            decoding="async"
-          />
-          <MenuText section={foodMenu} />
-        </figure>
+        {CARDS.map((card, i) => (
+          <figure key={card.src} className={`${styles.menuImage} ${card.className}`}>
+            <img
+              src={card.src}
+              alt={card.alt}
+              width={card.width}
+              height={card.height}
+              loading="lazy"
+              decoding="async"
+            />
+            {enhanced && (
+              <button
+                type="button"
+                ref={(el) => {
+                  openers.current[i] = el;
+                }}
+                className={styles.openButton}
+                aria-label={`Άνοιγμα μενού σε πλήρη οθόνη: ${card.name}`}
+                aria-haspopup="dialog"
+                onPointerEnter={() => preload(card.full)}
+                onFocus={() => preload(card.full)}
+                onClick={() => {
+                  lastOpen.current = i;
+                  setOpen(i);
+                }}
+              />
+            )}
+            <MenuText section={card.section} />
+          </figure>
+        ))}
       </div>
+      {enhanced && (
+        <MenuViewer
+          card={open === null ? null : CARDS[open]}
+          onClose={() => setOpen(null)}
+          restoreFocus={() => openers.current[lastOpen.current]?.focus({ preventScroll: true })}
+        />
+      )}
     </section>
   );
 }

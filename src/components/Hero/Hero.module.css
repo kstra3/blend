@@ -2,6 +2,8 @@
   position: relative;
   width: 100%;
   overflow: hidden;
+  /* photo aspect (height / width), used only by the pinned close below */
+  --hero-ar: calc(1452 / 2400);
 }
 
 .heroWrapper {
@@ -15,9 +17,14 @@
   height: auto;
   object-fit: cover;
   object-position: center;
+  transform-origin: 50% 0%;
 }
 
 @media (max-width: 767.98px) {
+  .hero {
+    --hero-ar: calc(1983 / 1242);
+  }
+
   .heroWrapper {
     display: flex;
     justify-content: center;
@@ -30,21 +37,49 @@
   }
 }
 
-/* rises from the hero's lower edge while it scrolls away; at rest it is
-   rolled down (invisible), so no-JS and reduced motion see the full photo */
-.shutter {
+/* the stage and the pin are plain blocks until the motion layer adds
+   .pinned, so no-JS and reduced motion get the static hero, unchanged */
+.pin {
+  position: relative;
+}
+
+/* deepens toward the page colour as the hero closes; invisible at rest */
+.veil {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: calc(100% + 2px);
+  inset: 0;
   background: var(--bg);
-  transform: scaleY(0);
-  transform-origin: 50% 100%;
+  opacity: 0;
   pointer-events: none;
   z-index: 1;
 }
 
-.heroImage {
-  transform-origin: 50% 0%;
+/*
+ * Pinned close (motion layer only). The section keeps its normal height H,
+ * so anchors, the action bar and the gallery's scroll ranges are untouched.
+ * Inside it the stage is 2H tall (pulled back by -H), which gives the sticky
+ * pin H of scroll to hold the photo in place. The section clips with
+ * overflow: clip (not a scroll container, so sticky still follows the
+ * viewport): its bottom edge is the gallery's top edge, so the photo is cut
+ * exactly where the gallery arrives and no band can open between them.
+ * Browsers without overflow: clip or container units fall back to the
+ * normal, unpinned scroll.
+ */
+.pinned {
+  overflow: clip;
+  container-type: inline-size;
+}
+
+.pinned .stage {
+  height: calc(200cqw * var(--hero-ar));
+  margin-bottom: calc(-100cqw * var(--hero-ar));
+}
+
+.pinned .pin {
+  position: sticky;
+  /* a hero taller than the viewport scrolls until its foot is in view, then pins */
+  top: min(0px, calc(100svh - 100cqw * var(--hero-ar)));
+}
+
+.pinned .heroImage {
+  height: calc(100cqw * var(--hero-ar));
 }

@@ -53,6 +53,28 @@
   margin: 0;
   /* scroll drift from the motion layer (0 when it is not loaded) */
   translate: 0 var(--dy, 0px);
+  position: relative;
+}
+
+/* full-screen button laid over the card (added once JS runs) */
+.openButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--card-inset, 0px);
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.openButton:focus-visible {
+  outline: 3px solid var(--fistiki);
+  outline-offset: 6px;
 }
 
 .menuImage img {
@@ -69,6 +91,7 @@
   height: 650px;
   transform: rotate(8deg) translateY(-45px);
   padding-left: 50px;
+  --card-inset: 50px;
 }
 
 @media (max-width: 991.98px) {
@@ -93,6 +116,7 @@
   .foodMenu {
     transform: rotate(-8deg) translateY(-25px);
     padding: 0;
+    --card-inset: 0px;
   }
 }
 
